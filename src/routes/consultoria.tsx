@@ -599,13 +599,32 @@ function Consultoria() {
           </div>
         </Reveal>
         <Reveal delay={150}>
-          <div className="group overflow-hidden rounded-3xl border border-border bg-card">
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-card">
             <FnxImage
               img={IMG.cHero}
               priority
+              cam={false}
               sizes="(min-width: 1024px) 45vw, 100vw"
-              className="photo-hover aspect-[3/2] h-full w-full object-cover"
+              className="aspect-[3/2] h-full w-full object-cover"
             />
+            {/* Video en bucle sobre la misma imagen: con «reducir movimiento» queda solo la foto. */}
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/media/consultoria-hero-poster.webp"
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
+            >
+              <source
+                src="/media/consultoria-hero-720.mp4"
+                type="video/mp4"
+                media="(max-width: 767px)"
+              />
+              <source src="/media/consultoria-hero.mp4" type="video/mp4" />
+            </video>
           </div>
         </Reveal>
       </section>

@@ -33,7 +33,7 @@ export const FRENTES: Frente[] = [
         ],
       },
       {
-        n: "08",
+        n: "02",
         titulo: "Capacitación y mentoría",
         para: "Emprendedores, empresas e instituciones",
         items: [
@@ -49,7 +49,7 @@ export const FRENTES: Frente[] = [
     titulo: "Planificar y ejecutar un proyecto",
     lineas: [
       {
-        n: "02",
+        n: "03",
         titulo: "Dirección y gestión de proyectos",
         para: "Empresas, inversores y desarrolladores",
         items: [
@@ -59,7 +59,7 @@ export const FRENTES: Frente[] = [
         ],
       },
       {
-        n: "05",
+        n: "04",
         titulo: "Proyectos de inversión",
         para: "Inversores, empresarios y emprendedores",
         items: [
@@ -75,7 +75,7 @@ export const FRENTES: Frente[] = [
     titulo: "Conseguir clientes y alianzas",
     lineas: [
       {
-        n: "04",
+        n: "05",
         titulo: "Desarrollo y representación comercial",
         para: "Empresas y fabricantes nacionales e internacionales",
         items: [
@@ -101,7 +101,7 @@ export const FRENTES: Frente[] = [
     titulo: "Si tu rubro es el campo o el cannabis y cáñamo",
     lineas: [
       {
-        n: "03",
+        n: "07",
         titulo: "Agro y agroindustria",
         para: "Productores, fincas y empresas agrícolas",
         items: [
@@ -111,7 +111,7 @@ export const FRENTES: Frente[] = [
         ],
       },
       {
-        n: "07",
+        n: "08",
         titulo: "Cannabis y cáñamo",
         para: "Empresas y organizaciones, dentro del marco legal aplicable",
         items: [

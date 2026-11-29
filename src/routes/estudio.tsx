@@ -20,7 +20,8 @@ import {
   EscenaRegistro,
   EscenaTienda,
 } from "@/components/estudio/Escenas";
-import { PhraseCarousel, type PhraseSlide } from "@/components/fnx/PhraseCarousel";
+import type { PhraseSlide } from "@/components/fnx/PhraseCarousel";
+import { FrasesMarca } from "@/components/fnx/FrasesMarca";
 import { EmailButton } from "@/components/fnx/EmailButton";
 import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
 import { WhatsAppChatLoop } from "@/components/fnx/WhatsAppChat";
@@ -270,7 +271,7 @@ function Estudio() {
         </Reveal>
       </section>
 
-      <PhraseCarousel title="Cómo pensamos" slides={PHRASES} />
+      <FrasesMarca title="Cómo pensamos" slides={PHRASES} />
 
       <section className="mx-auto w-full max-w-6xl px-5 pb-12 sm:px-8" aria-label="Prueba de marca">
         <Reveal className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">

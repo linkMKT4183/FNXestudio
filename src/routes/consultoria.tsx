@@ -41,6 +41,7 @@ import { FlipCard } from "@/components/fnx/cards";
 import { FnxImage } from "@/components/fnx/FnxImage";
 import { EmailButton } from "@/components/fnx/EmailButton";
 import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
+import { ContactoForm } from "@/components/fnx/ContactoForm";
 import { WhatsAppChatLoop } from "@/components/fnx/WhatsAppChat";
 import { NetworkViz, type NetworkNode } from "@/components/fnx/NetworkViz";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -1053,6 +1054,15 @@ function Consultoria() {
             </div>
           </div>
           <WhatsAppChatLoop name="FNX Consultoría" pairs={CHAT_CONSULTORIA} />
+          <div className="flex flex-col gap-5 border-t border-border pt-8 lg:col-span-2">
+            <div className="flex flex-col gap-1">
+              <h3 className="text-xl font-bold text-foreground">¿Preferís dejarnos tus datos?</h3>
+              <p className="text-sm text-muted-foreground">
+                Completá el formulario y te respondemos por WhatsApp o por mail.
+              </p>
+            </div>
+            <ContactoForm origen="Consultoría" idBase="contacto-consultoria" />
+          </div>
         </Reveal>
       </section>
     </div>

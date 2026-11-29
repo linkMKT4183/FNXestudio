@@ -156,6 +156,7 @@ export function Headline({
   className,
   id,
   underline = false,
+  immediate = false,
 }: {
   lead?: string | undefined;
   accent: string;
@@ -164,9 +165,11 @@ export function Headline({
   id?: string | undefined;
   /** Dibuja un subrayado bajo la última palabra. */
   underline?: boolean;
+  /** Se muestra sin esperar el scroll (para el lema del hero cuando el h1 es otro texto). */
+  immediate?: boolean;
 }) {
   const [ref, inView] = useInView<HTMLElement>();
-  const pronto = Tag === "h1";
+  const pronto = Tag === "h1" || immediate;
   const visible = pronto || inView;
   const leadWords = lead ? lead.split(" ").filter(Boolean) : [];
   const accentWords = accent.split(" ").filter(Boolean);

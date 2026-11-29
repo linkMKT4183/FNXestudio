@@ -22,6 +22,7 @@ import { useEffect, useRef } from "react";
 import { IconBadge, Headline, Pieces, Reveal, Section, Tag } from "@/components/fnx/primitives";
 import { EmailButton } from "@/components/fnx/EmailButton";
 import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
+import { ContactoForm } from "@/components/fnx/ContactoForm";
 import { WhatsAppChatLoop } from "@/components/fnx/WhatsAppChat";
 import { RedVidrio, RedVidrioAncha } from "@/components/fnx/RedVidrio";
 import { Puertas } from "@/components/fnx/Puertas";
@@ -175,21 +176,20 @@ function Home() {
         </div>
 
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-8 pt-5 md:gap-5 md:px-5 sm:px-8 sm:pt-14 lg:pt-12">
-          <p className="eyebrow text-area">
-            Desarrollo empresarial · Sedes en San Juan y Mendoza · Todo el país
-          </p>
+          <h1 id="hero-titulo" className="eyebrow text-area">
+            Firma de desarrollo empresarial y estudio creativo en Mendoza y San Juan
+          </h1>
           <Headline
-            as="h1"
-            id="hero-titulo"
+            as="p"
+            immediate
             lead="De la idea"
             accent="a la ejecución, con un mismo equipo."
             className="max-w-4xl text-4xl sm:text-6xl lg:text-7xl"
           />
           <Reveal delay={120}>
             <p className="max-w-xl text-sm text-muted-foreground md:text-lg">
-              Firma multidisciplinaria de desarrollo empresarial, con estudio creativo propio y una
-              red de especialistas verificados. Elegí por dónde empezar y te respondemos por
-              WhatsApp.
+              Con estudio creativo propio y una red de especialistas verificados, trabajamos en todo
+              el país. Elegí por dónde empezar y te respondemos por WhatsApp.
             </p>
           </Reveal>
           <Reveal delay={200}>
@@ -406,6 +406,15 @@ function Home() {
             </div>
           </div>
           <WhatsAppChatLoop name="FNX" pairs={CHAT_INICIO} />
+          <div className="flex flex-col gap-5 border-t border-border pt-8 lg:col-span-2">
+            <div className="flex flex-col gap-1">
+              <h3 className="text-xl font-bold text-foreground">¿Preferís dejarnos tus datos?</h3>
+              <p className="text-sm text-muted-foreground">
+                Completá el formulario y te respondemos por WhatsApp o por mail.
+              </p>
+            </div>
+            <ContactoForm origen="Inicio" idBase="contacto-inicio" />
+          </div>
         </Reveal>
       </section>
     </>

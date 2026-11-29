@@ -308,7 +308,7 @@ export function IconBadge({
     <span
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-xl",
-        size === "sm" ? "h-9 w-9" : "h-12 w-12",
+        size === "sm" ? "icon-chico h-9 w-9" : "h-12 w-12",
         variants[variant],
         className,
       )}

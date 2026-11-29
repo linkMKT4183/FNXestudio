@@ -463,7 +463,7 @@ function Salud() {
               key={b.title}
               className="tarjeta-viva flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-area text-area-foreground">
+              <span className="icon-glossy inline-flex h-11 w-11 items-center justify-center rounded-xl bg-area text-area-foreground">
                 <b.icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="text-lg font-bold text-foreground">{b.title}</h3>
@@ -547,7 +547,7 @@ function Salud() {
                 <FnxImage img={s.img} className="photo-hover h-full w-full object-cover" />
               </div>
               <div className="flex flex-1 flex-col gap-4 p-6">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-area text-area-foreground">
+                <span className="icon-glossy inline-flex h-11 w-11 items-center justify-center rounded-xl bg-area text-area-foreground">
                   <s.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <h3 className="text-lg font-bold text-foreground">{s.title}</h3>

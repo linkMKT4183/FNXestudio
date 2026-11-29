@@ -1019,7 +1019,7 @@ function Consultoria() {
                 key={l.no}
                 className="flex items-start gap-4 rounded-2xl border border-border p-6"
               >
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-area text-area-foreground">
+                <span className="icon-glossy icon-chico inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-area text-area-foreground">
                   <Ban className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="flex flex-col gap-2">

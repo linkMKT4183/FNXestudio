@@ -52,7 +52,7 @@ export function NewsMosaic({
           aria-live="polite"
         >
           {CurrentIcon ? (
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-area text-area-foreground">
+            <span className="icon-glossy icon-chico flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-area text-area-foreground">
               <CurrentIcon className="h-5 w-5" aria-hidden="true" />
             </span>
           ) : null}

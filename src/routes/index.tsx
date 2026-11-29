@@ -19,7 +19,15 @@ import {
 } from "lucide-react";
 import { InstagramButton, InstagramDuo } from "@/components/fnx/InstagramButton";
 import { useEffect, useRef } from "react";
-import { IconBadge, Headline, Pieces, Reveal, Section, Tag } from "@/components/fnx/primitives";
+import {
+  IconBadge,
+  Headline,
+  Pieces,
+  Reveal,
+  Section,
+  Tag,
+  type Icono3DNombre,
+} from "@/components/fnx/primitives";
 import { EmailButton } from "@/components/fnx/EmailButton";
 import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
 import { ContactoForm } from "@/components/fnx/ContactoForm";
@@ -104,6 +112,15 @@ const STEPS = [
     text: "Con alcance, equipo, entregables, plazos y lo que no incluye. No empezamos sin tu aceptación.",
   },
 ];
+
+const IMG_SOLUCION: Record<Solucion["id"], Icono3DNombre> = {
+  diagnostic: "diagnostico",
+  start: "lanzamiento",
+  project: "implementacion",
+  growth: "expansion",
+  plan360: "plan360",
+  partnerships: "alianzas",
+};
 
 const ICONOS_SOLUCION: Record<Solucion["id"], LucideIcon> = {
   diagnostic: Search,
@@ -259,13 +276,36 @@ function Home() {
                 <div className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6">
                   <div className="flex items-center justify-between">
                     <span className="headline text-5xl text-area">{s.n}</span>
-                    <IconBadge icon={ICONOS_SOLUCION[s.id]} />
+                    <IconBadge icon={ICONOS_SOLUCION[s.id]} img={IMG_SOLUCION[s.id]} />
                   </div>
                   <div>
                     <p className="eyebrow text-muted-foreground">{s.etapa}</p>
                     <h3 className="text-lg font-bold text-foreground">{s.nombre}</h3>
                   </div>
                   <p className="text-sm text-muted-foreground">{s.frase}</p>
+                  <details className="border-t border-border pt-3">
+                    <summary className="cursor-pointer text-sm font-semibold text-area">
+                      Qué incluye
+                    </summary>
+                    <dl className="mt-3 flex flex-col gap-3 text-sm text-muted-foreground">
+                      <div>
+                        <dt className="font-semibold text-foreground">Incluye</dt>
+                        <dd>{s.incluye}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-foreground">Entregables</dt>
+                        <dd>{s.entregables}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-foreground">Plazo orientativo</dt>
+                        <dd>{s.plazo}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-semibold text-foreground">Alcance</dt>
+                        <dd>{s.alcance}</dd>
+                      </div>
+                    </dl>
+                  </details>
                   {s.entrada ? (
                     <Tag tone="azul" className="mt-auto self-start">
                       Empezá acá

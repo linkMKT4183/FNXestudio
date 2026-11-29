@@ -48,7 +48,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IMG, type FnxImg } from "@/data/imagenes";
 import { FRENTES } from "@/data/catalogo";
 import { DiferencialEstudio } from "@/components/fnx/DiferencialEstudio";
-import { FranjaConfianza, PreguntasFrecuentes, TePasa } from "@/components/fnx/ConsultoriaBloques";
+import {
+  EscaleraEntrada,
+  FranjaConfianza,
+  PreguntasFrecuentes,
+  TePasa,
+} from "@/components/fnx/ConsultoriaBloques";
 import { FAQ_CONSULTORIA } from "@/data/consultoria-faq";
 import { breadcrumbLd, faqLd, pageHead } from "@/lib/seo";
 import { SOLUCIONES, type Solucion } from "@/data/soluciones";
@@ -365,7 +370,7 @@ const COMPROMISOS = [
 
 const NETWORK_POINTS = [
   { title: "Un solo contacto", text: "Todas tus consultas pasan por FNX." },
-  { title: "Un solo presupuesto", text: "Con el trabajo de todos los profesionales incluido." },
+  { title: "Una sola propuesta", text: "Con el trabajo de todos los profesionales incluido." },
   { title: "Una sola entrega", text: "Coordinamos y te entregamos todo terminado." },
 ];
 
@@ -722,6 +727,8 @@ function Consultoria() {
         </Reveal>
       </Section>
 
+      <EscaleraEntrada />
+
       {/* El catálogo: ocho líneas en cuatro frentes */}
       <Section
         id="catalogo"
@@ -909,7 +916,7 @@ function Consultoria() {
             combos={COMBOS_REGULADO}
             extra={
               <div className="flex h-full min-h-40 flex-col justify-center gap-4 rounded-2xl border border-dashed border-border p-6">
-                <p className="eyebrow text-area">Presupuesto a medida</p>
+                <p className="eyebrow text-area">Propuesta a medida</p>
                 <p className="text-sm leading-relaxed text-foreground">
                   Cada proyecto se presupuesta en forma individual, según su infraestructura, la
                   documentación disponible y su situación legal y técnica actual. Primero relevamos;
@@ -921,7 +928,7 @@ function Consultoria() {
                 </p>
                 <WhatsAppButton
                   topic="consultoria"
-                  label="Solicitar presupuesto"
+                  label="Pedir propuesta"
                   size="default"
                   className="self-start"
                 />

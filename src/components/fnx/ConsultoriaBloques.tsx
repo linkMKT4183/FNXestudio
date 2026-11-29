@@ -120,3 +120,47 @@ export function PreguntasFrecuentes() {
     </Section>
   );
 }
+
+const ESCALERA = [
+  {
+    n: "1",
+    t: "Charla de 15 minutos sin costo",
+    d: "Escuchamos y te decimos si podemos ayudarte.",
+  },
+  {
+    n: "2",
+    t: "FNX Diagnóstico",
+    d: "Informe ejecutivo y plan de acción priorizado, en 1 a 2 semanas.",
+  },
+  {
+    n: "3",
+    t: "Lanzamiento, Implementación o Expansión",
+    d: "La solución que recomienda el diagnóstico, con alcance, entregables y plazo.",
+  },
+  { n: "4", t: "FNX 360", d: "Un equipo externo que acompaña tu gestión en el tiempo." },
+] as const;
+
+/** El primer paso de bajo riesgo: de la charla sin costo al acompañamiento. Sin precios: todo con propuesta por escrito. */
+export function EscaleraEntrada() {
+  return (
+    <Section
+      id="primer-paso"
+      eyebrow="Tu recorrido"
+      lead="Empezás chico,"
+      accent="seguís cuando te sirve."
+      tldr="Cada paso se acuerda por escrito. No avanzamos al siguiente sin tu aceptación."
+    >
+      <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        {ESCALERA.map((e, i) => (
+          <Reveal as="li" key={e.n} delay={i * 70}>
+            <div className="flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-6">
+              <span className="headline text-5xl text-area">{e.n}</span>
+              <p className="font-bold leading-snug text-foreground">{e.t}</p>
+              <p className="text-sm text-muted-foreground">{e.d}</p>
+            </div>
+          </Reveal>
+        ))}
+      </ol>
+    </Section>
+  );
+}

@@ -1967,3 +1967,48 @@ li:nth-child(3) .paso-num { animation-delay: 2.6s; }
 @media (prefers-reduced-motion: reduce) {
   .credencial-flota { animation: none; }
 }
+
+/* Escena de Registro de marca: un sello naranja cierra la secuencia */
+.ev-sello-registro {
+  left: 50%;
+  bottom: 9%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--fnx-naranja);
+  border-radius: 0.5rem;
+  color: var(--fnx-naranja);
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: color-mix(in oklab, var(--fnx-naranja) 12%, transparent);
+  box-shadow: 0 0 24px -4px color-mix(in oklab, var(--fnx-naranja) 70%, transparent);
+  transform: translateX(-50%) rotate(-5deg);
+  animation: ev-sello-registro 6s var(--ease-fnx) infinite both;
+}
+@keyframes ev-sello-registro {
+  0%,
+  58% {
+    opacity: 0;
+    transform: translateX(-50%) rotate(-5deg) scale(1.6);
+  }
+  64%,
+  94% {
+    opacity: 1;
+    transform: translateX(-50%) rotate(-5deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) rotate(-5deg) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-sello-registro {
+    animation: none;
+    opacity: 1;
+    transform: translateX(-50%) rotate(-5deg);
+  }
+}

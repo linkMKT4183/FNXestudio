@@ -31,8 +31,8 @@ export const SOLUCIONES: Solucion[] = [
   {
     id: "diagnostic",
     n: "01",
-    nombre: "FNX Diagnostic",
-    etapa: "Diagnóstico",
+    nombre: "FNX Diagnóstico",
+    etapa: "Entender",
     frase: "Entendé el problema y definí prioridades.",
     para: "Empresas en funcionamiento y emprendedores con una idea definida.",
     incluye:
@@ -46,8 +46,8 @@ export const SOLUCIONES: Solucion[] = [
   {
     id: "start",
     n: "02",
-    nombre: "FNX Start",
-    etapa: "Lanzamiento",
+    nombre: "FNX Lanzamiento",
+    etapa: "Crear",
     frase: "Creá y lanzá tu negocio.",
     para: "Emprendedores e inversores que quieren estructurar o lanzar un negocio.",
     incluye:
@@ -63,8 +63,8 @@ export const SOLUCIONES: Solucion[] = [
   {
     id: "project",
     n: "03",
-    nombre: "FNX Project",
-    etapa: "Implementación",
+    nombre: "FNX Implementación",
+    etapa: "Ejecutar",
     frase: "Planificá y coordiná la ejecución de tu proyecto.",
     para: "Empresas que necesitan ejecutar una inversión, una ampliación o un proyecto productivo.",
     incluye:
@@ -77,8 +77,8 @@ export const SOLUCIONES: Solucion[] = [
   {
     id: "growth",
     n: "04",
-    nombre: "FNX Growth",
-    etapa: "Expansión",
+    nombre: "FNX Expansión",
+    etapa: "Crecer",
     frase: "Conseguí clientes y abrí mercados.",
     para: "Empresas que buscan más clientes, canales o presencia en nuevos mercados.",
     incluye:
@@ -93,7 +93,7 @@ export const SOLUCIONES: Solucion[] = [
     id: "plan360",
     n: "05",
     nombre: "FNX 360",
-    etapa: "Acompañamiento",
+    etapa: "Acompañar",
     frase: "Un equipo externo que acompaña tu gestión.",
     para: "Pymes y organizaciones que necesitan un equipo externo de dirección y acompañamiento.",
     incluye:
@@ -107,8 +107,8 @@ export const SOLUCIONES: Solucion[] = [
   {
     id: "partnerships",
     n: "06",
-    nombre: "FNX Partnerships",
-    etapa: "Alianzas",
+    nombre: "FNX Alianzas",
+    etapa: "Asociarse",
     frase: "Desarrollemos negocios junto a aliados estratégicos.",
     para: "Empresas, emprendedores, inversores y organizaciones con un proyecto con potencial.",
     incluye:

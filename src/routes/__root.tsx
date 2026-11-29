@@ -91,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Firma multidisciplinaria de desarrollo empresarial con estudio creativo propio y una red de especialistas. Sedes en San Juan y Mendoza y trabajo en todo el país. Primera charla de 15 minutos sin costo.",
+          "Firma multidisciplinaria de desarrollo empresarial con estudio creativo propio y una red de especialistas verificados. Sedes en San Juan y Mendoza y trabajo en todo el país. Primera charla de 15 minutos sin costo.",
       },
       { name: "author", content: "Fénix Creativo" },
       { name: "theme-color", content: "#0B0B0B" },

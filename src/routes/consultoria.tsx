@@ -46,6 +46,7 @@ import { NetworkViz, type NetworkNode } from "@/components/fnx/NetworkViz";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IMG, type FnxImg } from "@/data/imagenes";
 import { FRENTES } from "@/data/catalogo";
+import { DiferencialEstudio } from "@/components/fnx/DiferencialEstudio";
 import { SOLUCIONES, type Solucion } from "@/data/soluciones";
 import { cn } from "@/lib/utils";
 import {
@@ -72,7 +73,7 @@ const CHAT_CONSULTORIA = [
   },
   {
     q: "¿Pueden armar el plan y ejecutarlo?",
-    a: "Sí. Con FNX Project planificamos y coordinamos la ejecución, y la red de especialistas hace lo que requiere incumbencia propia.",
+    a: "Sí. Con FNX Implementación planificamos y coordinamos la ejecución, y la red de especialistas hace lo que requiere incumbencia propia.",
   },
   {
     q: "Necesito tecnificar el riego del campo",
@@ -358,6 +359,22 @@ const STEPS = [
   "Entregamos los resultados y, si hace falta, seguimos acompañándote.",
 ];
 
+/** Compromisos de trabajo que sí le sirven al cliente (la organización interna de FNX no se publica). */
+const COMPROMISOS = [
+  {
+    title: "Un responsable por proyecto",
+    text: "Una persona de FNX coordina todo y es tu único contacto, aunque participen varios especialistas.",
+  },
+  {
+    title: "Primero confirmamos que podemos",
+    text: "Antes de aceptar un proyecto revisamos que podamos entregarlo con calidad. Si hace falta un especialista, lo sumamos de la red.",
+  },
+  {
+    title: "Mendoza y San Juan, un solo equipo",
+    text: "Trabajamos las dos provincias como una sola operación. La primera charla es virtual y vamos en persona cuando aporta valor.",
+  },
+];
+
 const NETWORK_POINTS = [
   { title: "Un solo contacto", text: "Todas tus consultas pasan por FNX." },
   { title: "Un solo presupuesto", text: "Con el trabajo de todos los profesionales incluido." },
@@ -611,7 +628,7 @@ function Consultoria() {
         eyebrow="Soluciones"
         lead="Una solución"
         accent="para cada etapa."
-        tldr="De la idea a la ejecución, con un mismo equipo. Conviene empezar por un FNX Diagnostic. Cada solución se acuerda por escrito, con alcance, entregables y plazo orientativo."
+        tldr="De la idea a la ejecución, con un mismo equipo. Conviene empezar por un FNX Diagnóstico. Cada solución se acuerda por escrito, con alcance, entregables y plazo orientativo."
       >
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {SOLUCIONES.map((sol, i) => (
@@ -659,7 +676,7 @@ function Consultoria() {
                   </Tag>
                 ) : null}
                 {sol.estudio ? (
-                  <Tag tone="naranja" className="self-start">
+                  <Tag tone="neutral" className="self-start">
                     Suma al Estudio
                   </Tag>
                 ) : null}
@@ -675,11 +692,11 @@ function Consultoria() {
         </ul>
         <Reveal className="mt-6">
           <p className="text-sm text-muted-foreground">
-            Diagnostic abre el camino hacia Start, Project o Growth. 360 sostiene el vínculo a largo
-            plazo y Partnerships explora la colaboración. Si tu proyecto lo necesita, sumamos los
-            servicios del estudio creativo en una única propuesta. La consultoría técnica se activa
-            cuando hay una necesidad clara y capacidad de ejecución, y los proyectos de mayor escala
-            se evalúan caso por caso.
+            Diagnóstico abre el camino hacia Lanzamiento, Implementación o Expansión. 360 sostiene
+            el vínculo a largo plazo y Alianzas explora la colaboración. Si tu proyecto lo necesita,
+            sumamos los servicios del estudio creativo en una única propuesta. La consultoría
+            técnica se activa cuando hay una necesidad clara y capacidad de ejecución, y los
+            proyectos de mayor escala se evalúan caso por caso.
           </p>
         </Reveal>
       </Section>
@@ -687,9 +704,10 @@ function Consultoria() {
       {/* El catálogo: ocho líneas en cuatro frentes */}
       <Section
         id="catalogo"
-        eyebrow="Catálogo"
-        lead="Ocho líneas,"
-        accent="cuatro frentes."
+        eyebrow="Qué hacemos"
+        lead="Lo que podemos hacer"
+        accent="por tu empresa."
+        tldr="Ocho servicios, ordenados por lo que necesitás resolver."
         className="border-t border-border"
       >
         <div className="grid gap-4 md:grid-cols-2">
@@ -697,7 +715,6 @@ function Consultoria() {
             <Reveal key={f.id} delay={i * 70}>
               <div className="flex h-full flex-col gap-5 rounded-2xl border border-border bg-card p-6">
                 <div>
-                  <p className="eyebrow text-area">Frente {i + 1}</p>
                   <h3 className="headline text-3xl text-foreground">{f.titulo}</h3>
                 </div>
                 {f.lineas.map((l) => (
@@ -892,32 +909,8 @@ function Consultoria() {
           />
         </div>
       </Section>
-
       {/* Diferencial: el estudio creativo propio */}
-      <div data-area="estudio">
-        <section
-          id="estudio-propio"
-          aria-labelledby="estudio-propio-titulo"
-          className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24"
-        >
-          <Reveal className="flex flex-col items-start gap-6 rounded-3xl border border-border bg-card p-8 sm:p-12">
-            <p className="eyebrow text-area">Nuestro diferencial</p>
-            <Headline
-              id="estudio-propio-titulo"
-              lead="Con estudio"
-              accent="creativo propio."
-              className="text-5xl sm:text-6xl"
-            />
-            <p className="max-w-2xl text-muted-foreground">
-              Tu proyecto también necesita marca. Identidad, video, tienda online y redes salen del
-              mismo equipo, en una única propuesta.
-            </p>
-            <Button asChild variant="area" size="lg">
-              <Link to="/estudio">Conocer FNX Estudio</Link>
-            </Button>
-          </Reveal>
-        </section>
-      </div>
+      <DiferencialEstudio />
 
       {/* Cómo trabajamos */}
       <Section
@@ -946,6 +939,14 @@ function Consultoria() {
             </Reveal>
           ))}
         </ol>
+        <Reveal as="ul" stagger className="mt-6 grid gap-4 md:grid-cols-3">
+          {COMPROMISOS.map((c) => (
+            <li key={c.title} className="flex flex-col gap-2 rounded-2xl border border-border p-5">
+              <span className="font-bold text-foreground">{c.title}</span>
+              <span className="text-sm text-muted-foreground">{c.text}</span>
+            </li>
+          ))}
+        </Reveal>
       </Section>
 
       {/* Red de profesionales */}

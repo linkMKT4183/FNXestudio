@@ -1,6 +1,7 @@
 /**
- * Catálogo de FNX Consultoría: 8 líneas agrupadas en 4 frentes.
- * Solo lo público. Los importes y criterios internos no van en el repositorio.
+ * Qué hace FNX Consultoría, escrito desde lo que el cliente quiere resolver.
+ * Ocho servicios agrupados en cuatro necesidades. Solo lo público: los importes y los criterios internos no van en
+ * el repositorio.
  */
 export interface Linea {
   n: string;
@@ -11,6 +12,7 @@ export interface Linea {
 
 export interface Frente {
   id: string;
+  /** Lo que el cliente quiere resolver, en sus palabras. */
   titulo: string;
   lineas: Linea[];
 }
@@ -18,16 +20,16 @@ export interface Frente {
 export const FRENTES: Frente[] = [
   {
     id: "estrategia",
-    titulo: "Estrategia y organización",
+    titulo: "Ordenar tu empresa",
     lineas: [
       {
         n: "01",
         titulo: "Consultoría empresarial",
         para: "Emprendedores, pymes y organizaciones",
         items: [
-          "Diagnóstico empresarial, costos y procesos.",
-          "Modelos de negocio y planes empresariales.",
-          "Reorganización y acompañamiento estratégico.",
+          "Revisamos cómo funciona tu empresa y dónde se te van los costos.",
+          "Armamos tu modelo de negocio y tu plan.",
+          "Reorganizamos y te acompañamos mientras lo aplicás.",
         ],
       },
       {
@@ -35,25 +37,25 @@ export const FRENTES: Frente[] = [
         titulo: "Capacitación y mentoría",
         para: "Emprendedores, empresas e instituciones",
         items: [
-          "Consultas profesionales y mentoría.",
-          "Talleres y formación de equipos.",
-          "Manuales y acompañamiento de emprendedores.",
+          "Una consulta o mentoría para destrabar una decisión.",
+          "Talleres para que tu equipo trabaje mejor.",
+          "Manuales para que todo quede documentado.",
         ],
       },
     ],
   },
   {
     id: "proyectos",
-    titulo: "Proyectos e inversión",
+    titulo: "Planificar y ejecutar un proyecto",
     lineas: [
       {
         n: "02",
         titulo: "Dirección y gestión de proyectos",
         para: "Empresas, inversores y desarrolladores",
         items: [
-          "Prefactibilidad, presupuestos y cronogramas.",
-          "Evaluación y coordinación de proveedores y equipos.",
-          "Dirección, supervisión y puesta en marcha.",
+          "Evaluamos si tu proyecto es viable, cuánto cuesta y en cuánto tiempo.",
+          "Elegimos y coordinamos proveedores y equipos.",
+          "Lo dirigimos hasta que está funcionando.",
         ],
       },
       {
@@ -61,25 +63,25 @@ export const FRENTES: Frente[] = [
         titulo: "Proyectos de inversión",
         para: "Inversores, empresarios y emprendedores",
         items: [
-          "Evaluación preliminar y presupuesto de inversión.",
-          "Proyecciones económicas y presentaciones para inversores.",
-          "Coordinación y seguimiento de la ejecución.",
+          "Calculamos cuánto hay que invertir y armamos las proyecciones económicas.",
+          "Preparamos la presentación para inversores.",
+          "Seguimos la ejecución para que se cumpla lo planificado.",
         ],
       },
     ],
   },
   {
     id: "mercados",
-    titulo: "Mercados y alianzas",
+    titulo: "Conseguir clientes y alianzas",
     lineas: [
       {
         n: "04",
         titulo: "Desarrollo y representación comercial",
         para: "Empresas y fabricantes nacionales e internacionales",
         items: [
-          "Investigación de mercados, canales y proveedores.",
-          "Representación de marcas y captación de clientes B2B.",
-          "Negociación y alianzas estratégicas.",
+          "Investigamos tu mercado, tus canales y tus proveedores.",
+          "Representamos tu marca y buscamos clientes B2B.",
+          "Negociamos y armamos alianzas estratégicas.",
         ],
       },
       {
@@ -87,25 +89,25 @@ export const FRENTES: Frente[] = [
         titulo: "Relaciones empresariales e institucionales",
         para: "Empresas, asociaciones e instituciones",
         items: [
-          "Vinculación público-privada y convenios de colaboración.",
-          "Representación institucional y coordinación de equipos.",
-          "Acompañamiento administrativo junto a especialistas regulatorios.",
+          "Te vinculamos con empresas, cámaras e instituciones.",
+          "Armamos convenios de colaboración.",
+          "Representamos a tu organización, junto a especialistas regulatorios cuando hace falta.",
         ],
       },
     ],
   },
   {
     id: "sectores",
-    titulo: "Sectores",
+    titulo: "Si tu rubro es el campo o el cannabis y cáñamo",
     lineas: [
       {
         n: "03",
-        titulo: "Agrícola y agroindustrial",
+        titulo: "Agro y agroindustria",
         para: "Productores, fincas y empresas agrícolas",
         items: [
-          "Evaluación de unidades productivas.",
-          "Planificación, infraestructura, tecnificación y riego.",
-          "Equipamiento y gestión eficiente de recursos.",
+          "Evaluamos tu unidad productiva y dónde mejorarla.",
+          "Planificamos infraestructura, tecnificación y riego.",
+          "Ordenamos el equipamiento y el uso de recursos.",
         ],
       },
       {
@@ -113,9 +115,9 @@ export const FRENTES: Frente[] = [
         titulo: "Cannabis y cáñamo",
         para: "Empresas y organizaciones, dentro del marco legal aplicable",
         items: [
-          "Evaluación de proyectos y planificación empresarial.",
-          "Coordinación regulatoria, gestión documental y revisión de cumplimiento.",
-          "Gestión organizacional, trazabilidad y coordinación de investigación y desarrollo.",
+          "Evaluamos tu proyecto y lo planificamos como empresa.",
+          "Coordinamos lo regulatorio y lo documental, con profesionales habilitados.",
+          "Ordenamos la trazabilidad y la organización.",
         ],
       },
     ],

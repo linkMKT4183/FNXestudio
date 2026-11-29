@@ -19,3 +19,6 @@
 - Original articles live in `src/data/notas.ts` (separate from external news); route heads build metadata and JSON-LD from the same data via `src/lib/seo.ts`.
 - When adding a service, city or note, also add its URL to `public/sitemap.xml` (a test checks it).
 - The site background is the dark satin texture in `public/fondos/` (vertical for phones, horizontal for wide screens), drawn by `.fondo-fnx::before` with the area glows in `::after`; never bring back the square grid.
+- Nunca se mezclan los colores de las áreas en una misma página. Cada página lleva el color de su área; el inicio va en naranja, y solo las puertas del hero, que identifican cada área, llevan el color de la suya. Lo pidió Nadin el 28/11 después de verlo mezclado.
+- Todo el texto de la web va en español. Los nombres de las soluciones de Consultoría también: FNX Diagnóstico, Lanzamiento, Implementación, Expansión, 360 y Alianzas.
+- La red se presenta como "red de especialistas verificados".

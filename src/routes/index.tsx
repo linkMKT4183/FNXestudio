@@ -25,6 +25,7 @@ import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
 import { WhatsAppChatLoop } from "@/components/fnx/WhatsAppChat";
 import { RedVidrio, RedVidrioAncha } from "@/components/fnx/RedVidrio";
 import { Puertas } from "@/components/fnx/Puertas";
+import { DiferencialEstudio } from "@/components/fnx/DiferencialEstudio";
 
 import { pageUrl, OG_IMAGE_META } from "@/config/site";
 import { SOLUCIONES, type Solucion } from "@/data/soluciones";
@@ -52,7 +53,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Firma multidisciplinaria de desarrollo empresarial con estudio creativo propio y una red de especialistas. Consultoría, proyectos, desarrollo comercial y marca. Sedes en San Juan y Mendoza y trabajo en todo el país. Primera charla de 15 minutos sin costo.",
+          "Firma multidisciplinaria de desarrollo empresarial con estudio creativo propio y una red de especialistas verificados. Consultoría, proyectos, desarrollo comercial y marca. Sedes en San Juan y Mendoza y trabajo en todo el país. Primera charla de 15 minutos sin costo.",
       },
       {
         property: "og:title",
@@ -102,17 +103,6 @@ const STEPS = [
     text: "Con alcance, equipo, entregables, plazos y lo que no incluye. No empezamos sin tu aceptación.",
   },
 ];
-
-/** Cada tarjeta lleva el color de un área: el inicio mezcla los cuatro. */
-const AREAS_SOLUCION = [
-  "consultoria",
-  "estudio",
-  "salud",
-  "noticias",
-  "consultoria",
-  "estudio",
-] as const;
-const AREAS_PASO = ["estudio", "consultoria", "noticias"] as const;
 
 const ICONOS_SOLUCION: Record<Solucion["id"], LucideIcon> = {
   diagnostic: Search,
@@ -192,24 +182,22 @@ function Home() {
             as="h1"
             id="hero-titulo"
             lead="De la idea"
-            accent={"a\u00A0la\u00A0ejecución, con\u00A0un\u00A0mismo\u00A0equipo."}
-            tones={["naranja", "azul"]}
+            accent="a la ejecución, con un mismo equipo."
             className="max-w-4xl text-4xl sm:text-6xl lg:text-7xl"
           />
           <Reveal delay={120}>
             <p className="max-w-xl text-sm text-muted-foreground md:text-lg">
               Firma multidisciplinaria de desarrollo empresarial, con estudio creativo propio y una
-              red de especialistas. Elegí por dónde empezar y te respondemos por WhatsApp.
+              red de especialistas verificados. Elegí por dónde empezar y te respondemos por
+              WhatsApp.
             </p>
           </Reveal>
           <Reveal delay={200}>
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-foreground backdrop-blur-md">
-              <span className="flex items-center gap-1" aria-hidden="true">
-                <span className="h-2 w-2 rounded-full bg-fnx-naranja" />
-                <span className="h-2 w-2 rounded-full bg-fnx-azul" />
-                <span className="h-2 w-2 rounded-full bg-fnx-verde" />
-                <span className="h-2 w-2 rounded-full bg-fnx-amarillo" />
-              </span>
+              <span
+                className="h-2 w-2 rounded-full bg-fnx-naranja shadow-[0_0_10px_var(--fnx-naranja)]"
+                aria-hidden="true"
+              />
               Con estudio creativo propio
             </span>
           </Reveal>
@@ -241,8 +229,8 @@ function Home() {
             <p className="max-w-xl text-lg text-muted-foreground">
               Integramos estrategia, creatividad y desarrollo para acompañar a las empresas desde la
               primera idea hasta su crecimiento. Consultoría ordena y ejecuta tu proyecto. Estudio
-              le da forma y lo hace ver. Salud te acompaña en el trámite del REPROCANN. Noticias te
-              cuenta lo que pasa en tu rubro, con fuentes.
+              construye tu marca: identidad, video, tienda online y redes. Salud te acompaña en el
+              trámite del REPROCANN. Noticias te cuenta lo que pasa en tu rubro, con fuentes.
             </p>
           </Reveal>
         </div>
@@ -258,7 +246,7 @@ function Home() {
           eyebrow="FNX Consultoría"
           lead="Una solución"
           accent="para cada etapa."
-          tldr="Empezá por un FNX Diagnostic o por la charla de 15 minutos sin costo. Cada solución tiene alcance, entregables y plazo orientativo por escrito."
+          tldr="Empezá por un FNX Diagnóstico o por la charla de 15 minutos sin costo. Cada solución tiene alcance, entregables y plazo orientativo por escrito."
           footer={
             <Button asChild variant="area" size="lg">
               <Link to="/consultoria">Ver las seis soluciones</Link>
@@ -268,10 +256,7 @@ function Home() {
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {SOLUCIONES.map((s, i) => (
               <Reveal as="li" key={s.id} delay={i * 70}>
-                <div
-                  data-area={AREAS_SOLUCION[i % AREAS_SOLUCION.length]}
-                  className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6"
-                >
+                <div className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6">
                   <div className="flex items-center justify-between">
                     <span className="headline text-5xl text-area">{s.n}</span>
                     <IconBadge icon={ICONOS_SOLUCION[s.id]} />
@@ -287,7 +272,7 @@ function Home() {
                     </Tag>
                   ) : null}
                   {s.estudio ? (
-                    <Tag tone="naranja" className="mt-auto self-start">
+                    <Tag tone="neutral" className="mt-auto self-start">
                       Suma al Estudio
                     </Tag>
                   ) : null}
@@ -297,37 +282,8 @@ function Home() {
           </ul>
         </Section>
       </div>
-
       {/* Diferencial: el estudio creativo propio */}
-      <div data-area="estudio">
-        <section
-          id="estudio-propio"
-          aria-labelledby="estudio-propio-titulo"
-          className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24"
-        >
-          <Reveal className="grid items-center gap-8 rounded-3xl border border-border bg-card p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr]">
-            <div className="flex flex-col items-start gap-6">
-              <p className="eyebrow text-area">Nuestro diferencial</p>
-              <Headline
-                id="estudio-propio-titulo"
-                lead="Con estudio"
-                accent="creativo propio."
-                className="text-5xl sm:text-6xl"
-              />
-              <p className="max-w-lg text-muted-foreground">
-                Lo que planificamos también se ve. Identidad, video, tienda online y redes salen del
-                mismo equipo, así tu proyecto llega a la calle con marca.
-              </p>
-              <Button asChild variant="area" size="lg">
-                <Link to="/estudio">Conocer FNX Estudio</Link>
-              </Button>
-            </div>
-            <div className="flex justify-start lg:justify-center" aria-hidden="true">
-              <Pieces lit={3} />
-            </div>
-          </Reveal>
-        </section>
-      </div>
+      <DiferencialEstudio />
 
       {/* Prueba de marca: las 5 señales se encienden de a una y la luz lleva hasta el botón */}
       <Section
@@ -371,10 +327,7 @@ function Home() {
         <ol className="grid gap-4 md:grid-cols-3">
           {STEPS.map((s, i) => (
             <Reveal as="li" key={s.n} delay={i * 90}>
-              <div
-                data-area={AREAS_PASO[i % AREAS_PASO.length]}
-                className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6"
-              >
+              <div className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6">
                 <div className="flex items-center justify-between">
                   <span className="headline text-5xl text-area">{s.n}</span>
                   <IconBadge icon={s.icon} />
@@ -392,7 +345,7 @@ function Home() {
           ))}
         </ol>
         <Reveal className="mt-8 grid gap-4 sm:grid-cols-2">
-          <div data-area="salud" className="rounded-2xl border border-border p-6">
+          <div className="rounded-2xl border border-border p-6">
             <p className="eyebrow flex items-center gap-2 text-muted-foreground">
               <FileSignature className="h-4 w-4 text-area" aria-hidden="true" />
               Para empezar
@@ -402,7 +355,7 @@ function Home() {
               propuesta.
             </p>
           </div>
-          <div data-area="noticias" className="rounded-2xl border border-border p-6">
+          <div className="rounded-2xl border border-border p-6">
             <p className="eyebrow flex items-center gap-2 text-muted-foreground">
               <FolderOpen className="h-4 w-4 text-area" aria-hidden="true" />
               Al terminar

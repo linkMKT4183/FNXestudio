@@ -17,6 +17,7 @@ import {
   EscenaBranding,
   EscenaEstrategia,
   EscenaRedes,
+  EscenaRegistro,
   EscenaTienda,
 } from "@/components/estudio/Escenas";
 import { PhraseCarousel, type PhraseSlide } from "@/components/fnx/PhraseCarousel";
@@ -119,11 +120,6 @@ const SERVICES = [
     escena: EscenaRegistro,
   },
 ];
-
-/** Escena del registro de marca: la imagen del checklist con una tilde naranja. */
-function EscenaRegistro() {
-  return <FnxImage img={IMG.checklist} className="aspect-[4/3] w-full object-cover" />;
-}
 
 const PHRASES: PhraseSlide[] = [
   { text: "Una buena idea también necesita un camino.", img: IMG.caminoLuz, focusX: "40%" },

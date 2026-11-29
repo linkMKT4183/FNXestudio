@@ -203,3 +203,27 @@ export function EscenaEstrategia() {
     </Escena>
   );
 }
+
+export function EscenaRegistro() {
+  const pasos = ["Búsqueda", "Solicitud", "Seguimiento", "Registro"];
+  return (
+    <Escena etiqueta="Animación: cuatro pasos unidos por una línea de luz (búsqueda, solicitud, seguimiento y registro) y un sello naranja que marca la marca como registrada.">
+      <p className="ev-tag">Que tu marca sea tuya</p>
+      <svg viewBox="0 0 320 40" className="ev-camino" aria-hidden="true" preserveAspectRatio="none">
+        <path d="M30 20 H290" stroke="rgb(243 238 228 / 0.15)" strokeWidth="3" fill="none" />
+        <path d="M30 20 H290" stroke="var(--fnx-naranja)" strokeWidth="3" fill="none" pathLength={1} className="ev-trazo ev-trazo-largo" />
+      </svg>
+      <ol className="ev-pasos">
+        {pasos.map((p, i) => (
+          <li key={p} className="ev-paso ev-pop" style={d(0.3 + i * 0.9)}>
+            <span>{i + 1}</span>
+            <em>{p}</em>
+          </li>
+        ))}
+      </ol>
+      <span className="ev-sello-registro">
+        <Check className="h-4 w-4" aria-hidden="true" /> Marca registrada
+      </span>
+    </Escena>
+  );
+}

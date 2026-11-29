@@ -1,45 +1,13 @@
-import { CalendarClock, Compass, MapPin, ShieldCheck, Users } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Headline, IconBadge, Reveal, Section } from "@/components/fnx/primitives";
+import { Headline, Reveal, Section } from "@/components/fnx/primitives";
 import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
 import { DOLORES, FAQ_CONSULTORIA } from "@/data/consultoria-faq";
 import { ArrowRight } from "lucide-react";
-
-/** Franja de confianza bajo el hero: solo datos que FNX puede sostener. */
-const CONFIANZA = [
-  { icon: CalendarClock, texto: "Trabajamos desde 2019" },
-  { icon: MapPin, texto: "Sedes en Mendoza y San Juan" },
-  { icon: Compass, texto: "Trabajo en todo el país" },
-  { icon: Users, texto: "Red de especialistas verificados" },
-  { icon: ShieldCheck, texto: "Propuesta por escrito, sin cajas negras" },
-];
-
-export function FranjaConfianza() {
-  return (
-    <div className="border-y border-border">
-      <Reveal
-        as="ul"
-        stagger
-        className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-x-8 gap-y-3 px-5 py-6 sm:grid-cols-2 sm:px-8 lg:grid-cols-5"
-      >
-        {CONFIANZA.map((c) => (
-          <li
-            key={c.texto}
-            className="flex items-center gap-3 text-sm font-semibold text-foreground"
-          >
-            <IconBadge icon={c.icon} size="sm" />
-            {c.texto}
-          </li>
-        ))}
-      </Reveal>
-    </div>
-  );
-}
 
 /** «¿Te está pasando?»: parte del problema del cliente y lo lleva a la solución que corresponde. */
 export function TePasa() {

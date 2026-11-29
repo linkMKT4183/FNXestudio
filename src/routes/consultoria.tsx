@@ -48,12 +48,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IMG, type FnxImg } from "@/data/imagenes";
 import { FRENTES } from "@/data/catalogo";
 import { DiferencialEstudio } from "@/components/fnx/DiferencialEstudio";
-import {
-  EscaleraEntrada,
-  FranjaConfianza,
-  PreguntasFrecuentes,
-  TePasa,
-} from "@/components/fnx/ConsultoriaBloques";
+import { EscaleraEntrada, PreguntasFrecuentes, TePasa } from "@/components/fnx/ConsultoriaBloques";
 import { FAQ_CONSULTORIA } from "@/data/consultoria-faq";
 import { breadcrumbLd, faqLd, pageHead } from "@/lib/seo";
 import { SOLUCIONES, type Solucion } from "@/data/soluciones";
@@ -636,8 +631,6 @@ function Consultoria() {
           />
         </Reveal>
       </div>
-
-      <FranjaConfianza />
 
       {/* ¿Te está pasando? */}
       <TePasa />

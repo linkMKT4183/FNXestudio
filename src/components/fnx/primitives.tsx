@@ -288,17 +288,69 @@ export function Tag({
 }
 
 /** Ícono de la marca en un recuadro. "solid": fondo del color del área. "outline": borde y ícono en color. "neutral": en crema. */
+/** Íconos 3D renderizados (public/iconos3d). Cada uno lleva el color de su área. */
+export const ICONOS_3D = [
+  "balanza",
+  "diagnostico",
+  "lanzamiento",
+  "implementacion",
+  "expansion",
+  "plan360",
+  "alianzas",
+  "identidad",
+  "audiovisual",
+  "tienda",
+  "redes",
+  "estrategia",
+  "registro",
+  "corazon",
+  "escudo",
+  "documento",
+  "periodico",
+  "campana",
+  "antena",
+] as const;
+export type Icono3DNombre = (typeof ICONOS_3D)[number];
+
+export function Icono3D({
+  nombre,
+  size = 64,
+  className,
+}: {
+  nombre: Icono3DNombre;
+  size?: number;
+  className?: string | undefined;
+}) {
+  return (
+    <img
+      src={`/iconos3d/${nombre}.webp`}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+      className={cn("icono3d shrink-0 select-none", className)}
+      style={{ width: size, height: size }}
+    />
+  );
+}
+
 export function IconBadge({
   icon: Icon,
+  img,
   variant = "solid",
   size = "md",
   className,
 }: {
   icon: LucideIcon;
+  /** Si hay ícono 3D renderizado para este lugar, se usa en lugar del ícono plano. */
+  img?: Icono3DNombre;
   variant?: "solid" | "outline" | "neutral";
   size?: "sm" | "md";
   className?: string;
 }) {
+  if (img) return <Icono3D nombre={img} size={size === "sm" ? 44 : 68} className={className} />;
   const variants = {
     solid: "bg-area text-area-foreground icon-glossy",
     outline: "border border-area text-area icon-glass",

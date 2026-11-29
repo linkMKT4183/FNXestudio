@@ -13,7 +13,7 @@ export function EfectosGlobales() {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const conMouse = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches ?? false;
-    const ICONOS = ".icon-glossy, .icon-glass";
+    const ICONOS = ".icon-glossy, .icon-glass, .icono3d";
     let tarjeta: HTMLElement | null = null;
     const soltar = (c: HTMLElement | null) =>
       c?.querySelectorAll<HTMLElement>(ICONOS).forEach((i) => {

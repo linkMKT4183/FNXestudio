@@ -36,6 +36,7 @@ import {
   Section,
   Tag,
   TenSeconds,
+  type Icono3DNombre,
 } from "@/components/fnx/primitives";
 import { FlipCard } from "@/components/fnx/cards";
 import { FnxImage } from "@/components/fnx/FnxImage";
@@ -336,6 +337,15 @@ const ICONOS_SOLUCION: Record<Solucion["id"], LucideIcon> = {
   growth: TrendingUp,
   plan360: RefreshCw,
   partnerships: Handshake,
+};
+
+const IMG_SOLUCION: Record<Solucion["id"], Icono3DNombre> = {
+  diagnostic: "diagnostico",
+  start: "lanzamiento",
+  project: "implementacion",
+  growth: "expansion",
+  plan360: "plan360",
+  partnerships: "alianzas",
 };
 
 const STEPS = [
@@ -649,7 +659,7 @@ function Consultoria() {
               <article className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6">
                 <div className="flex items-center justify-between">
                   <span className="headline text-5xl text-area">{sol.n}</span>
-                  <IconBadge icon={ICONOS_SOLUCION[sol.id]} />
+                  <IconBadge icon={ICONOS_SOLUCION[sol.id]} img={IMG_SOLUCION[sol.id]} />
                 </div>
                 <div>
                   <p className="eyebrow text-muted-foreground">{sol.etapa}</p>

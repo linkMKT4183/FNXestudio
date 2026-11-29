@@ -1,15 +1,37 @@
 import { Link } from "@tanstack/react-router";
 import { PenTool, ShoppingBag, Smartphone, Video, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Headline, IconBadge, Pieces, Reveal } from "@/components/fnx/primitives";
+import {
+  Headline,
+  IconBadge,
+  Pieces,
+  Reveal,
+  type Icono3DNombre,
+} from "@/components/fnx/primitives";
 import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
 
-const CAPAS: { icon: LucideIcon; titulo: string; texto: string }[] = [
-  { icon: PenTool, titulo: "Identidad y marca", texto: "Nombre, logo y manual de uso." },
-  { icon: Video, titulo: "Video y fotos", texto: "Piezas filmadas y editadas por nosotros." },
-  { icon: ShoppingBag, titulo: "Tienda online", texto: "Lista para cobrar desde el primer día." },
+const CAPAS: { icon: LucideIcon; img: Icono3DNombre; titulo: string; texto: string }[] = [
+  {
+    icon: PenTool,
+    img: "identidad",
+    titulo: "Identidad y marca",
+    texto: "Nombre, logo y manual de uso.",
+  },
+  {
+    icon: Video,
+    img: "audiovisual",
+    titulo: "Video y fotos",
+    texto: "Piezas filmadas y editadas por nosotros.",
+  },
+  {
+    icon: ShoppingBag,
+    img: "tienda",
+    titulo: "Tienda online",
+    texto: "Lista para cobrar desde el primer día.",
+  },
   {
     icon: Smartphone,
+    img: "redes",
     titulo: "Redes y contenido",
     texto: "Planificadas y publicadas por el mismo equipo.",
   },
@@ -57,7 +79,7 @@ export function DiferencialEstudio() {
                 key={c.titulo}
                 className="tarjeta-viva spot flex flex-col gap-3 rounded-2xl border border-border bg-background/60 p-5"
               >
-                <IconBadge icon={c.icon} />
+                <IconBadge icon={c.icon} img={c.img} />
                 <p className="font-bold text-foreground">{c.titulo}</p>
                 <p className="text-sm text-muted-foreground">{c.texto}</p>
               </li>

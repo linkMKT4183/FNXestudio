@@ -1547,6 +1547,30 @@ body.paused .fondo-barrido::before {
   }
 }
 
+/* Íconos 3D renderizados: objeto con sombra y halo del color del área; se inclina con el mouse (EfectosGlobales) */
+.icono3d {
+  --ix: 0deg;
+  --iy: 0deg;
+  display: block;
+  object-fit: contain;
+  transform: perspective(320px) rotateX(var(--ix)) rotateY(var(--iy));
+  transition:
+    transform 0.28s var(--ease-fnx),
+    scale 0.28s var(--ease-fnx);
+  filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.5))
+    drop-shadow(0 0 14px color-mix(in oklab, var(--area) 38%, transparent));
+}
+.spot:hover .icono3d,
+.puerta:hover .icono3d {
+  scale: 1.08;
+}
+@media (prefers-reduced-motion: reduce) {
+  .icono3d {
+    transition: none;
+    transform: none;
+  }
+}
+
 /* Titulares: las palabras en crema llevan degradado metálico; las de color quedan planas (regla de marca) */
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .headline .w-reveal:not(.w-accent) {

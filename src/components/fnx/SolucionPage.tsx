@@ -7,9 +7,26 @@ import {
 } from "@/components/ui/accordion";
 import { ContactoForm } from "@/components/fnx/ContactoForm";
 import { EmailButton } from "@/components/fnx/EmailButton";
-import { Headline, Pieces, Reveal, Section, TenSeconds } from "@/components/fnx/primitives";
+import {
+  Headline,
+  Icono3D,
+  Pieces,
+  Reveal,
+  Section,
+  TenSeconds,
+  type Icono3DNombre,
+} from "@/components/fnx/primitives";
 import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
 import { PAGINAS_SOLUCION, type PaginaSolucion } from "@/data/consultoria-paginas";
+
+const IMG_POR_SOLUCION: Record<string, Icono3DNombre> = {
+  diagnostic: "diagnostico",
+  start: "lanzamiento",
+  project: "implementacion",
+  growth: "expansion",
+  plan360: "plan360",
+  partnerships: "alianzas",
+};
 
 /** Página propia de una solución de FNX Consultoría. Va con el color de Consultoría. */
 export function SolucionPage({ page }: { page: PaginaSolucion }) {
@@ -36,24 +53,31 @@ export function SolucionPage({ page }: { page: PaginaSolucion }) {
         className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 pb-12 pt-10 sm:px-8 sm:pt-16"
         aria-labelledby="solucion-titulo"
       >
-        <Reveal className="flex max-w-4xl flex-col gap-8">
-          <p className="eyebrow text-area">
-            FNX Consultoría · {s.nombre} · {s.etapa}
-          </p>
-          <Headline
-            as="h1"
-            id="solucion-titulo"
-            lead={page.lead}
-            accent={page.accent}
-            className="text-5xl sm:text-7xl"
-          />
-          <p className="max-w-2xl text-lg text-muted-foreground">{page.resumen}</p>
-          <TenSeconds className="max-w-2xl">{s.frase}</TenSeconds>
-          <div className="flex flex-wrap items-center gap-4">
-            <WhatsAppButton topic={s.whatsapp} label="Pedir propuesta" pulse />
-            <EmailButton account="estudio" topic="consultoria" />
-            <Pieces lit={1} />
+        <Reveal className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+          <div className="flex max-w-4xl flex-col gap-8">
+            <p className="eyebrow text-area">
+              FNX Consultoría · {s.nombre} · {s.etapa}
+            </p>
+            <Headline
+              as="h1"
+              id="solucion-titulo"
+              lead={page.lead}
+              accent={page.accent}
+              className="text-5xl sm:text-7xl"
+            />
+            <p className="max-w-2xl text-lg text-muted-foreground">{page.resumen}</p>
+            <TenSeconds className="max-w-2xl">{s.frase}</TenSeconds>
+            <div className="flex flex-wrap items-center gap-4">
+              <WhatsAppButton topic={s.whatsapp} label="Pedir propuesta" pulse />
+              <EmailButton account="estudio" topic="consultoria" />
+              <Pieces lit={1} />
+            </div>
           </div>
+          <Icono3D
+            nombre={IMG_POR_SOLUCION[s.id] ?? "diagnostico"}
+            size={260}
+            className="hidden lg:block"
+          />
         </Reveal>
       </section>
 

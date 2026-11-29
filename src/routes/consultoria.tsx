@@ -47,15 +47,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { IMG, type FnxImg } from "@/data/imagenes";
 import { FRENTES } from "@/data/catalogo";
 import { DiferencialEstudio } from "@/components/fnx/DiferencialEstudio";
+import { FranjaConfianza, PreguntasFrecuentes, TePasa } from "@/components/fnx/ConsultoriaBloques";
+import { FAQ_CONSULTORIA } from "@/data/consultoria-faq";
+import { breadcrumbLd, faqLd, pageHead } from "@/lib/seo";
 import { SOLUCIONES, type Solucion } from "@/data/soluciones";
 import { cn } from "@/lib/utils";
-import {
-  PARTNERS,
-  buildPartnerInstagramLink,
-  type PartnerId,
-  pageUrl,
-  OG_IMAGE_META,
-} from "@/config/site";
+import { PARTNERS, buildPartnerInstagramLink, type PartnerId } from "@/config/site";
 import { Button } from "@/components/ui/button";
 
 const RED_CONSULTORIA: NetworkNode[] = [
@@ -82,30 +79,19 @@ const CHAT_CONSULTORIA = [
 ];
 
 export const Route = createFileRoute("/consultoria")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "FNX Consultoría · Desarrollo empresarial, proyectos y alianzas | FNX · Fénix Creativo",
-      },
-      {
-        name: "description",
-        content:
-          "Consultoría empresarial, dirección de proyectos, proyectos de inversión, desarrollo comercial, agro, cannabis y cáñamo. Seis soluciones, de la idea a la ejecución, con un mismo equipo y una red de profesionales habilitados. Sedes en San Juan y Mendoza y trabajo en todo el país.",
-      },
-      { property: "og:title", content: "FNX Consultoría · Desarrollo empresarial, en regla" },
-      {
-        property: "og:description",
-        content:
-          "Diagnóstico, proyectos, desarrollo comercial y alianzas, con un mismo equipo y una red de profesionales habilitados.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: pageUrl("/consultoria") },
-      ...OG_IMAGE_META,
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: pageUrl("/consultoria") }],
-  }),
+  head: () =>
+    pageHead(
+      "FNX Consultoría · Desarrollo empresarial, proyectos y alianzas | FNX · Fénix Creativo",
+      "Consultoría empresarial, dirección de proyectos, proyectos de inversión, desarrollo comercial, agro, cannabis y cáñamo. Seis soluciones, de la idea a la ejecución, con un mismo equipo y una red de especialistas verificados. Sedes en San Juan y Mendoza y trabajo en todo el país.",
+      "/consultoria",
+      [
+        faqLd(FAQ_CONSULTORIA),
+        breadcrumbLd([
+          { name: "Inicio", path: "/" },
+          { name: "FNX Consultoría", path: "/consultoria" },
+        ]),
+      ],
+    ),
   component: Consultoria,
 });
 
@@ -587,7 +573,10 @@ function Consultoria() {
           />
           <p className="max-w-xl text-lg text-muted-foreground">
             Diagnóstico, proyectos, desarrollo comercial y alianzas, con un mismo equipo y una red
-            de profesionales habilitados.
+            de especialistas verificados.
+          </p>
+          <p className="max-w-xl text-sm font-semibold text-foreground">
+            Para pymes, productores, emprendedores e inversores.
           </p>
           <TenSeconds className="max-w-2xl">
             De la idea a la ejecución: te decimos por dónde empezar y quién lo hace.
@@ -640,6 +629,11 @@ function Consultoria() {
           />
         </Reveal>
       </div>
+
+      <FranjaConfianza />
+
+      {/* ¿Te está pasando? */}
+      <TePasa />
 
       {/* Las seis soluciones */}
       <Section
@@ -972,7 +966,7 @@ function Consultoria() {
       <section aria-labelledby="red-titulo" className="border-y border-border bg-card">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.3fr_1fr] lg:items-center">
           <Reveal className="flex flex-col gap-6">
-            <p className="eyebrow text-muted-foreground">Red de profesionales de FNX</p>
+            <p className="eyebrow text-muted-foreground">Red de especialistas verificados de FNX</p>
             <Headline
               id="red-titulo"
               lead="Un solo contacto,"
@@ -980,9 +974,9 @@ function Consultoria() {
               className="text-5xl sm:text-7xl"
             />
             <p className="max-w-xl text-lg text-muted-foreground">
-              Detrás de FNX trabaja una red de abogados y técnicos especializados, como el estudio
-              jurídico Aro. No tenés que buscar ni coordinar a cada profesional: hablás solo con FNX
-              y nosotros organizamos todo el trabajo.
+              Detrás de FNX trabaja una red de especialistas verificados, abogados y técnicos, como
+              el estudio jurídico Aro. No tenés que buscar ni coordinar a cada profesional: hablás
+              solo con FNX y nosotros organizamos todo el trabajo.
             </p>
             <ul className="grid gap-3 sm:grid-cols-3">
               {NETWORK_POINTS.map((pt) => (
@@ -1031,6 +1025,8 @@ function Consultoria() {
           </ul>
         </Reveal>
       </Section>
+
+      <PreguntasFrecuentes />
 
       {/* CTA */}
       <section

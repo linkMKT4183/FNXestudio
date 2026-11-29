@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fnxestudio.com/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://fnxestudio.com/consultoria</loc></url>
+  <url><loc>https://fnxestudio.com/consultoria</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://fnxestudio.com/estudio</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://fnxestudio.com/noticias</loc></url>
   <url><loc>https://fnxestudio.com/red</loc></url>
@@ -23,4 +23,9 @@
   <url><loc>https://fnxestudio.com/salud/renovar-reprocann</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://fnxestudio.com/notas/como-registrar-tu-marca-en-el-inpi</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://fnxestudio.com/notas/como-elegir-agencia-de-branding-en-mendoza</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://fnxestudio.com/consultoria/diagnostico-empresarial</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://fnxestudio.com/consultoria/lanzamiento-de-negocios</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://fnxestudio.com/consultoria/direccion-de-proyectos</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://fnxestudio.com/consultoria/desarrollo-comercial</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://fnxestudio.com/consultoria/acompanamiento-empresarial</loc><lastmod>2026-11-29</lastmod></url>
 </urlset>

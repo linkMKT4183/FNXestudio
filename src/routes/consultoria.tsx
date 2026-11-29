@@ -52,6 +52,7 @@ import { FranjaConfianza, PreguntasFrecuentes, TePasa } from "@/components/fnx/C
 import { FAQ_CONSULTORIA } from "@/data/consultoria-faq";
 import { breadcrumbLd, faqLd, pageHead } from "@/lib/seo";
 import { SOLUCIONES, type Solucion } from "@/data/soluciones";
+import { paginaPorSolucion } from "@/data/consultoria-paginas";
 import { cn } from "@/lib/utils";
 import { PARTNERS, buildPartnerInstagramLink, type PartnerId } from "@/config/site";
 import { Button } from "@/components/ui/button";
@@ -694,12 +695,18 @@ function Consultoria() {
                     Suma al Estudio
                   </Tag>
                 ) : null}
-                <WhatsAppButton
-                  topic={sol.whatsapp}
-                  label="Pedir propuesta"
-                  size="default"
-                  className="mt-auto self-start"
-                />
+                <div className="mt-auto flex flex-wrap items-center gap-3">
+                  <WhatsAppButton topic={sol.whatsapp} label="Pedir propuesta" size="default" />
+                  {paginaPorSolucion(sol.id) ? (
+                    <Link
+                      to="/consultoria/$slug"
+                      params={{ slug: paginaPorSolucion(sol.id)!.slug }}
+                      className="text-sm font-semibold text-area underline"
+                    >
+                      Ver detalle
+                    </Link>
+                  ) : null}
+                </div>
               </article>
             </Reveal>
           ))}

@@ -20,6 +20,7 @@ import { Route as RedRouteImport } from './routes/red'
 import { Route as SaludRouteImport } from './routes/salud'
 import { Route as SanJuanRouteImport } from './routes/san-juan'
 import { Route as TuMarcaRouteImport } from './routes/tu-marca'
+import { Route as ConsultoriaSlugRouteImport } from './routes/consultoria_.$slug'
 import { Route as EstudioEstrategiaRouteImport } from './routes/estudio_.estrategia'
 import { Route as EstudioIdentidadDeMarcaRouteImport } from './routes/estudio_.identidad-de-marca'
 import { Route as EstudioProduccionAudiovisualRouteImport } from './routes/estudio_.produccion-audiovisual'
@@ -85,6 +86,11 @@ const SanJuanRoute = SanJuanRouteImport.update({
 const TuMarcaRoute = TuMarcaRouteImport.update({
   id: '/tu-marca',
   path: '/tu-marca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsultoriaSlugRoute = ConsultoriaSlugRouteImport.update({
+  id: '/consultoria_/$slug',
+  path: '/consultoria/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EstudioEstrategiaRoute = EstudioEstrategiaRouteImport.update({
@@ -156,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/salud': typeof SaludRoute
   '/san-juan': typeof SanJuanRoute
   '/tu-marca': typeof TuMarcaRoute
+  '/consultoria/$slug': typeof ConsultoriaSlugRoute
   '/estudio/estrategia': typeof EstudioEstrategiaRoute
   '/estudio/identidad-de-marca': typeof EstudioIdentidadDeMarcaRoute
   '/estudio/produccion-audiovisual': typeof EstudioProduccionAudiovisualRoute
@@ -180,6 +187,7 @@ export interface FileRoutesByTo {
   '/salud': typeof SaludRoute
   '/san-juan': typeof SanJuanRoute
   '/tu-marca': typeof TuMarcaRoute
+  '/consultoria/$slug': typeof ConsultoriaSlugRoute
   '/estudio/estrategia': typeof EstudioEstrategiaRoute
   '/estudio/identidad-de-marca': typeof EstudioIdentidadDeMarcaRoute
   '/estudio/produccion-audiovisual': typeof EstudioProduccionAudiovisualRoute
@@ -205,6 +213,7 @@ export interface FileRoutesById {
   '/salud': typeof SaludRoute
   '/san-juan': typeof SanJuanRoute
   '/tu-marca': typeof TuMarcaRoute
+  '/consultoria_/$slug': typeof ConsultoriaSlugRoute
   '/estudio_/estrategia': typeof EstudioEstrategiaRoute
   '/estudio_/identidad-de-marca': typeof EstudioIdentidadDeMarcaRoute
   '/estudio_/produccion-audiovisual': typeof EstudioProduccionAudiovisualRoute
@@ -231,6 +240,7 @@ export interface FileRouteTypes {
     | '/salud'
     | '/san-juan'
     | '/tu-marca'
+    | '/consultoria/$slug'
     | '/estudio/estrategia'
     | '/estudio/identidad-de-marca'
     | '/estudio/produccion-audiovisual'
@@ -255,6 +265,7 @@ export interface FileRouteTypes {
     | '/salud'
     | '/san-juan'
     | '/tu-marca'
+    | '/consultoria/$slug'
     | '/estudio/estrategia'
     | '/estudio/identidad-de-marca'
     | '/estudio/produccion-audiovisual'
@@ -279,6 +290,7 @@ export interface FileRouteTypes {
     | '/salud'
     | '/san-juan'
     | '/tu-marca'
+    | '/consultoria_/$slug'
     | '/estudio_/estrategia'
     | '/estudio_/identidad-de-marca'
     | '/estudio_/produccion-audiovisual'
@@ -304,6 +316,7 @@ export interface RootRouteChildren {
   SaludRoute: typeof SaludRoute
   SanJuanRoute: typeof SanJuanRoute
   TuMarcaRoute: typeof TuMarcaRoute
+  ConsultoriaSlugRoute: typeof ConsultoriaSlugRoute
   EstudioEstrategiaRoute: typeof EstudioEstrategiaRoute
   EstudioIdentidadDeMarcaRoute: typeof EstudioIdentidadDeMarcaRoute
   EstudioProduccionAudiovisualRoute: typeof EstudioProduccionAudiovisualRoute
@@ -394,6 +407,13 @@ declare module '@tanstack/react-router' {
       path: '/tu-marca'
       fullPath: '/tu-marca'
       preLoaderRoute: typeof TuMarcaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consultoria_/$slug': {
+      id: '/consultoria_/$slug'
+      path: '/consultoria/$slug'
+      fullPath: '/consultoria/$slug'
+      preLoaderRoute: typeof ConsultoriaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/estudio_/estrategia': {
@@ -488,6 +508,7 @@ const rootRouteChildren: RootRouteChildren = {
   SaludRoute: SaludRoute,
   SanJuanRoute: SanJuanRoute,
   TuMarcaRoute: TuMarcaRoute,
+  ConsultoriaSlugRoute: ConsultoriaSlugRoute,
   EstudioEstrategiaRoute: EstudioEstrategiaRoute,
   EstudioIdentidadDeMarcaRoute: EstudioIdentidadDeMarcaRoute,
   EstudioProduccionAudiovisualRoute: EstudioProduccionAudiovisualRoute,

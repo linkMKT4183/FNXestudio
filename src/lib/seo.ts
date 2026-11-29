@@ -3,6 +3,7 @@ import type { Servicio, Pregunta } from "@/data/servicios";
 import type { Ciudad } from "@/data/ciudades";
 import type { Nota } from "@/data/notas";
 import type { GuiaSalud } from "@/data/salud-guias";
+import { pathSolucion, type PaginaSolucion } from "@/data/consultoria-paginas";
 
 const ORG = { "@id": pageUrl("/#org") };
 export const COBERTURA = [
@@ -139,6 +140,26 @@ export function guiaHead(guia: GuiaSalud) {
       { name: "Inicio", path: "/" },
       { name: "FNX Salud", path: "/salud" },
       { name: `${guia.lead} ${guia.accent.replace(".", "")}`, path: guia.path },
+    ]),
+  ]);
+}
+export function solucionHead(page: PaginaSolucion) {
+  const path = pathSolucion(page);
+  return pageHead(page.title, page.description, path, [
+    {
+      "@type": "Service",
+      "@id": pageUrl(path) + "#service",
+      name: page.solucion.nombre,
+      description: page.description,
+      url: pageUrl(path),
+      provider: ORG,
+      areaServed: COBERTURA,
+    },
+    faqLd(page.faq),
+    breadcrumbLd([
+      { name: "Inicio", path: "/" },
+      { name: "FNX Consultoría", path: "/consultoria" },
+      { name: page.solucion.nombre, path },
     ]),
   ]);
 }

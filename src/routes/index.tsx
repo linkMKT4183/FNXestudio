@@ -23,6 +23,7 @@ import { IconBadge, Headline, Pieces, Reveal, Section, Tag } from "@/components/
 import { EmailButton } from "@/components/fnx/EmailButton";
 import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
 import { ContactoForm } from "@/components/fnx/ContactoForm";
+import { FranjaConfianza } from "@/components/fnx/ConsultoriaBloques";
 import { WhatsAppChatLoop } from "@/components/fnx/WhatsAppChat";
 import { RedVidrio, RedVidrioAncha } from "@/components/fnx/RedVidrio";
 import { Puertas } from "@/components/fnx/Puertas";
@@ -213,6 +214,8 @@ function Home() {
       </section>
 
       {/* Propuesta de valor */}
+      <FranjaConfianza />
+
       <section
         aria-labelledby="valor-titulo"
         className="red-fondo-movil relative overflow-hidden border-y border-border bg-background max-lg:flex max-lg:min-h-[max(100svh,46rem)] max-lg:flex-col lg:flex lg:aspect-video lg:min-h-[36rem] lg:items-center"

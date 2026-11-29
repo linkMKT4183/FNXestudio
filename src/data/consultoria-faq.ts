@@ -39,7 +39,7 @@ export const FAQ_CONSULTORIA: Pregunta[] = [
   {
     question: "¿Me garantizan resultados?",
     answer:
-      "No prometemos resultados. Lo que sí garantizamos es el método: objetivos claros, alcance por escrito, un responsable por proyecto e informes de avance para que veas en qué punto estás.",
+      "No prometemos resultados. Lo que sí te damos es un método: objetivos claros, alcance por escrito, un responsable por proyecto e informes de avance para que veas en qué punto estás.",
   },
   {
     question: "¿Cómo sigo el avance y qué pasa con lo que les cuento?",

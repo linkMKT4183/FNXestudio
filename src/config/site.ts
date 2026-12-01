@@ -18,6 +18,8 @@ export const WHATSAPP_MESSAGES = {
   sanjuan: "Hola FNX, vengo de la web: tengo un negocio en San Juan y quiero hacer crecer mi marca",
   general: "Hola FNX, quiero hacer una consulta",
   marca: "Hola FNX, quiero hacer crecer mi marca",
+  "marca-idea": "Hola FNX, tengo una idea y quiero crear mi marca",
+  "marca-negocio": "Hola FNX, ya tengo un negocio y quiero mejorar mi marca",
   consultoria: "Hola FNX, vengo de la web: quiero pedir una propuesta de Consultoría",
   diagnostic: "Hola FNX, vengo de la web: quiero pedir una propuesta de FNX Diagnóstico",
   start: "Hola FNX, vengo de la web: quiero pedir una propuesta de FNX Lanzamiento",
@@ -111,11 +113,21 @@ export interface InstagramAccount {
   covers: string;
 }
 
-export const INSTAGRAM_ACCOUNTS: Record<"estudio" | "salud" | "noticias", InstagramAccount> = {
+export const INSTAGRAM_ACCOUNTS: Record<
+  "estudio" | "consultoria" | "salud" | "noticias",
+  InstagramAccount
+> = {
   estudio: {
     name: "FNX Estudio",
     handle: "fnx.estudio",
-    covers: "Marca, consultoría y negocios",
+    covers: "Marca y marketing",
+  },
+  consultoria: {
+    name: "FNX Consultoría",
+    // Cuenta en creación: sin usuario se muestra como "próximamente", sin link.
+    handle: "",
+    covers:
+      "Consultoría empresarial: desarrollo de negocios, agro, industria, minería y sector regulado",
   },
   salud: {
     name: "FNX Salud",

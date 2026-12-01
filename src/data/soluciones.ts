@@ -24,12 +24,14 @@ export interface Solucion {
   estudio?: boolean;
   /** Servicio de entrada: por dónde conviene empezar (etapa de lanzamiento). */
   entrada?: boolean;
+  prioridad?: boolean;
   whatsapp: WhatsAppTopic;
 }
 
 export const SOLUCIONES: Solucion[] = [
   {
     id: "diagnostic",
+    prioridad: true,
     n: "01",
     nombre: "FNX Diagnóstico",
     etapa: "Entender",
@@ -62,6 +64,7 @@ export const SOLUCIONES: Solucion[] = [
   },
   {
     id: "project",
+    prioridad: true,
     n: "03",
     nombre: "FNX Implementación",
     etapa: "Ejecutar",
@@ -76,6 +79,7 @@ export const SOLUCIONES: Solucion[] = [
   },
   {
     id: "growth",
+    prioridad: true,
     n: "04",
     nombre: "FNX Expansión",
     etapa: "Crecer",

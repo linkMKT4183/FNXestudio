@@ -58,7 +58,7 @@ export function InstagramButton({
   );
 }
 
-/** Bloque "Seguinos en Instagram": las dos cuentas de FNX, que publican en colaboración. */
+/** Bloque "Seguinos en Instagram": una cuenta por área. Sin usuario cargado se ve como "próximamente". */
 export function InstagramDuo({ className }: { className?: string }) {
   const ids = Object.keys(INSTAGRAM_ACCOUNTS) as InstagramAccountId[];
   return (

@@ -29,6 +29,9 @@ import { IMG } from "@/data/imagenes";
 import { FnxImage } from "@/components/fnx/FnxImage";
 
 import { OG_IMAGE_META, pageUrl } from "@/config/site";
+import { FaqLista } from "@/components/fnx/FaqLista";
+import { FAQ_ESTUDIO } from "@/data/comunicacion-faq";
+import { faqLd } from "@/lib/seo";
 
 const CHAT_ESTUDIO = [
   {
@@ -48,7 +51,7 @@ const CHAT_ESTUDIO = [
 export const Route = createFileRoute("/estudio")({
   head: () => ({
     meta: [
-      { title: "Agencia de branding y marketing en Mendoza y San Juan | FNX Estudio" },
+      { title: "Estudio de branding y diseño de marca en Mendoza y San Juan | FNX Estudio" },
       {
         name: "description",
         content:
@@ -66,6 +69,12 @@ export const Route = createFileRoute("/estudio")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: pageUrl("/estudio") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({ "@context": "https://schema.org", ...faqLd(FAQ_ESTUDIO) }),
+      },
+    ],
   }),
   component: Estudio,
 });
@@ -140,13 +149,12 @@ function Estudio() {
       >
         <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <Reveal className="flex flex-col gap-8">
-            <p className="eyebrow text-area">
-              FNX Estudio · El estudio creativo propio de FNX · Sedes en San Juan y Mendoza · Todo
-              el país
-            </p>
+            <h1 id="estudio-titulo" className="eyebrow text-area">
+              FNX Estudio · Estudio de branding y diseño de marca · Sedes en San Juan y Mendoza ·
+              Todo el país
+            </h1>
             <Headline
-              as="h1"
-              id="estudio-titulo"
+              as="p"
               lead="Marcas que"
               accent="se destacan."
               className="text-6xl sm:text-7xl lg:text-8xl"
@@ -200,6 +208,29 @@ function Estudio() {
         </div>
       </section>
 
+      <Section id="dos-puertas" eyebrow="Dos puertas" lead="¿Desde dónde" accent="arrancás?">
+        <div className="grid gap-4 md:grid-cols-2">
+          <Reveal className="spot neon-card flex h-full flex-col items-start gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <h3 className="text-xl font-bold text-foreground">Tengo una idea</h3>
+            <p className="text-muted-foreground">
+              Nombre, identidad y registro desde cero, para que tu marca salga bien desde el primer
+              día.
+            </p>
+            <WhatsAppButton topic="marca-idea" label="Contanos tu idea" className="mt-auto" />
+          </Reveal>
+          <Reveal
+            delay={70}
+            className="spot neon-card flex h-full flex-col items-start gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8"
+          >
+            <h3 className="text-xl font-bold text-foreground">Ya tengo un negocio</h3>
+            <p className="text-muted-foreground">
+              Renovación de marca, redes, video y tienda online, para que te vean como lo que sos.
+            </p>
+            <WhatsAppButton topic="marca-negocio" label="Contanos tu negocio" className="mt-auto" />
+          </Reveal>
+        </div>
+      </Section>
+
       <Section id="servicios" eyebrow="Servicios" lead="Lo que" accent="hacemos.">
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s, i) => {
@@ -237,6 +268,40 @@ function Estudio() {
               </Reveal>
             );
           })}
+        </ol>
+      </Section>
+
+      <Section
+        id="proceso-estudio"
+        eyebrow="Cómo trabajamos"
+        lead="Pensamos. Construimos."
+        accent="Hacemos ver."
+      >
+        <ol className="grid gap-4 md:grid-cols-3">
+          {[
+            {
+              titulo: "Pensamos",
+              texto: "Entendemos tu negocio, tu público y qué querés lograr antes de diseñar.",
+            },
+            {
+              titulo: "Construimos",
+              texto: "Identidad, piezas y canales, con vos aprobando cada etapa.",
+            },
+            {
+              titulo: "Hacemos ver",
+              texto: "Tu marca sale a la calle, a las redes y a la web, con la misma voz.",
+            },
+          ].map((paso, i) => (
+            <Reveal as="li" key={paso.titulo} delay={i * 70}>
+              <article className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6">
+                <span className="headline text-5xl text-area">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-lg font-bold text-foreground">{paso.titulo}</h3>
+                <p className="text-sm text-muted-foreground">{paso.texto}</p>
+              </article>
+            </Reveal>
+          ))}
         </ol>
       </Section>
 
@@ -283,6 +348,15 @@ function Estudio() {
           </Button>
         </Reveal>
       </section>
+
+      <Section
+        id="preguntas-estudio"
+        eyebrow="Preguntas frecuentes"
+        lead="Antes de"
+        accent="empezar."
+      >
+        <FaqLista items={FAQ_ESTUDIO} />
+      </Section>
 
       <section
         className="mx-auto w-full max-w-6xl px-5 pb-24 sm:px-8"

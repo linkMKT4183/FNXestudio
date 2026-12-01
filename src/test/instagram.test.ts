@@ -2,8 +2,16 @@ import { describe, expect, it } from "vitest";
 import { INSTAGRAM_ACCOUNTS, buildInstagramLink } from "@/config/site";
 
 describe("Instagram links", () => {
-  it("has three accounts", () => {
-    expect(Object.keys(INSTAGRAM_ACCOUNTS)).toEqual(["estudio", "salud", "noticias"]);
+  it("has one account per area", () => {
+    expect(Object.keys(INSTAGRAM_ACCOUNTS)).toEqual([
+      "estudio",
+      "consultoria",
+      "salud",
+      "noticias",
+    ]);
+  });
+  it("shows Consultoría as coming soon, without a link", () => {
+    expect(buildInstagramLink("consultoria")).toBeNull();
   });
   it("returns no link while the handle is empty", () => {
     expect(buildInstagramLink("estudio", "")).toBeNull();

@@ -15,7 +15,6 @@ import {
   RefreshCw,
   Rocket,
   Route as RouteIcon,
-  Search,
   Scale,
   Ban,
   Sprout,
@@ -36,7 +35,6 @@ import {
   Section,
   Tag,
   TenSeconds,
-  type Icono3DNombre,
 } from "@/components/fnx/primitives";
 import { FlipCard } from "@/components/fnx/cards";
 import { FnxImage } from "@/components/fnx/FnxImage";
@@ -52,8 +50,7 @@ import { DiferencialEstudio } from "@/components/fnx/DiferencialEstudio";
 import { EscaleraEntrada, PreguntasFrecuentes, TePasa } from "@/components/fnx/ConsultoriaBloques";
 import { FAQ_CONSULTORIA } from "@/data/consultoria-faq";
 import { breadcrumbLd, faqLd, pageHead } from "@/lib/seo";
-import { SOLUCIONES, type Solucion } from "@/data/soluciones";
-import { paginaPorSolucion } from "@/data/consultoria-paginas";
+import { SolucionesGrid } from "@/components/fnx/SolucionesGrid";
 import { cn } from "@/lib/utils";
 import { PARTNERS, buildPartnerInstagramLink, type PartnerId } from "@/config/site";
 import { Button } from "@/components/ui/button";
@@ -73,7 +70,7 @@ const CHAT_CONSULTORIA = [
   },
   {
     q: "¿Pueden armar el plan y ejecutarlo?",
-    a: "Sí. Con FNX Implementación planificamos y coordinamos la ejecución, y la red de especialistas hace lo que requiere incumbencia propia.",
+    a: "Sí. Con FNX Implementación planificamos y coordinamos la ejecución, y la red de especialistas verificados hace lo que requiere incumbencia propia.",
   },
   {
     q: "Necesito tecnificar el riego del campo",
@@ -84,7 +81,7 @@ const CHAT_CONSULTORIA = [
 export const Route = createFileRoute("/consultoria")({
   head: () =>
     pageHead(
-      "FNX Consultoría · Desarrollo empresarial, proyectos y alianzas | FNX · Fénix Creativo",
+      "Consultora para pymes en Mendoza y San Juan · Desarrollo empresarial | FNX Consultoría",
       "Consultoría empresarial, dirección de proyectos, proyectos de inversión, desarrollo comercial, agro, cannabis y cáñamo. Seis soluciones, de la idea a la ejecución, con un mismo equipo y una red de especialistas verificados. Sedes en San Juan y Mendoza y trabajo en todo el país.",
       "/consultoria",
       [
@@ -98,7 +95,7 @@ export const Route = createFileRoute("/consultoria")({
   component: Consultoria,
 });
 
-type Sector = "agro" | "regulado";
+type Sector = "pymes" | "agro" | "industria" | "comercio" | "emprendedores" | "regulado";
 
 interface Audience {
   icon?: LucideIcon;
@@ -330,24 +327,6 @@ const STEP_ICONS: LucideIcon[] = [
   RefreshCw,
 ];
 
-const ICONOS_SOLUCION: Record<Solucion["id"], LucideIcon> = {
-  diagnostic: Search,
-  start: Rocket,
-  project: FolderKanban,
-  growth: TrendingUp,
-  plan360: RefreshCw,
-  partnerships: Handshake,
-};
-
-const IMG_SOLUCION: Record<Solucion["id"], Icono3DNombre> = {
-  diagnostic: "diagnostico",
-  start: "lanzamiento",
-  project: "implementacion",
-  growth: "expansion",
-  plan360: "plan360",
-  partnerships: "alianzas",
-};
-
 const STEPS = [
   "Nos contás tu proyecto por WhatsApp o pedís una propuesta.",
   "Escuchamos y diagnosticamos: tu necesidad, tu etapa y tus recursos.",
@@ -408,8 +387,47 @@ const LIMITS: { no: string; text: string; note?: string }[] = [
 ];
 
 const SECTORS: { v: Sector; l: string; sub: string; icon: LucideIcon }[] = [
-  { v: "agro", l: "Agro", sub: "Riego, campo y producción", icon: Sprout },
+  { v: "pymes", l: "Pymes y servicios", sub: "Ordenar y crecer", icon: ClipboardList },
+  { v: "agro", l: "Agroindustria", sub: "Riego, campo y producción", icon: Sprout },
+  { v: "industria", l: "Industria y minería", sub: "Proveedores y B2B", icon: Wrench },
+  { v: "comercio", l: "Comercio y turismo", sub: "Marca y ventas", icon: TrendingUp },
+  { v: "emprendedores", l: "Emprendedores e inversores", sub: "Ideas e inversiones", icon: Rocket },
   { v: "regulado", l: "Cannabis y cáñamo", sub: "Estructura legal y trámites", icon: Scale },
+];
+
+const SECTORES_NUEVOS = [
+  {
+    v: "pymes",
+    titulo: "Pymes y servicios",
+    pasa: "Vendés, pero todo depende de vos y no sabés qué ordenar primero.",
+    hacemos: "Diagnóstico, procesos, captación de clientes y profesionalización.",
+    entrada: "FNX Diagnóstico",
+    solucion: "diagnostic",
+  },
+  {
+    v: "industria",
+    titulo: "Industria y minería",
+    pasa: "Querés vender a otras empresas o ser proveedor y no sabés cómo entrar.",
+    hacemos: "Desarrollo comercial B2B, búsqueda de proveedores, representación y alianzas.",
+    entrada: "FNX Expansión",
+    solucion: "growth",
+  },
+  {
+    v: "comercio",
+    titulo: "Comercio y turismo",
+    pasa: "Tenés buen producto y pocas ventas por canales digitales.",
+    hacemos: "Marca, canales digitales y ventas, junto al Estudio.",
+    entrada: "FNX Diagnóstico",
+    solucion: "diagnostic",
+  },
+  {
+    v: "emprendedores",
+    titulo: "Emprendedores e inversores",
+    pasa: "Tenés una idea o una inversión y querés saber si cierra.",
+    hacemos: "Prefactibilidad, presupuesto y plan de lanzamiento.",
+    entrada: "FNX Lanzamiento",
+    solucion: "start",
+  },
 ];
 
 function Bullet() {
@@ -575,20 +593,24 @@ function Consultoria() {
         aria-labelledby="consultoria-titulo"
       >
         <Reveal className="flex flex-col gap-8">
-          <p className="eyebrow text-area">FNX Consultoría · Desarrollo empresarial</p>
+          <h1 id="consultoria-titulo" className="eyebrow text-area">
+            FNX Consultoría · Consultoría empresarial y desarrollo de negocios para pymes · Sedes en
+            San Juan y Mendoza
+          </h1>
           <Headline
-            as="h1"
-            id="consultoria-titulo"
-            lead="Desarrollo empresarial,"
-            accent="en regla."
+            as="p"
+            lead="Ordenar, ejecutar"
+            accent="y crecer."
             className="text-6xl sm:text-8xl lg:text-8xl"
           />
           <p className="max-w-xl text-lg text-muted-foreground">
-            Diagnóstico, proyectos, desarrollo comercial y alianzas, con un mismo equipo y una red
-            de especialistas verificados.
+            Diagnóstico, implementación de proyectos y desarrollo comercial para empresas de Cuyo y
+            de todo el país. Un mismo equipo y una red de especialistas verificados. Crecer en
+            regla.
           </p>
           <p className="max-w-xl text-sm font-semibold text-foreground">
-            Para pymes, productores, emprendedores e inversores.
+            Para pymes y servicios, agroindustria, industria y minería, comercio y turismo,
+            emprendedores e inversores.
           </p>
           <TenSeconds className="max-w-2xl">
             De la idea a la ejecución: te decimos por dónde empezar y quién lo hace.
@@ -653,72 +675,7 @@ function Consultoria() {
         accent="para cada etapa."
         tldr="De la idea a la ejecución, con un mismo equipo. Conviene empezar por un FNX Diagnóstico. Cada solución se acuerda por escrito, con alcance, entregables y plazo orientativo."
       >
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {SOLUCIONES.map((sol, i) => (
-            <Reveal as="li" key={sol.id} delay={i * 70}>
-              <article className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6">
-                <div className="flex items-center justify-between">
-                  <span className="headline text-5xl text-area">{sol.n}</span>
-                  <IconBadge icon={ICONOS_SOLUCION[sol.id]} img={IMG_SOLUCION[sol.id]} />
-                </div>
-                <div>
-                  <p className="eyebrow text-muted-foreground">{sol.etapa}</p>
-                  <h3 className="text-lg font-bold text-foreground">{sol.nombre}</h3>
-                </div>
-                <p className="font-semibold leading-snug text-foreground">{sol.frase}</p>
-                <p className="text-sm text-muted-foreground">
-                  <span className="font-semibold text-foreground">Para: </span>
-                  {sol.para}
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  <span className="font-semibold text-foreground">Plazo orientativo: </span>
-                  {sol.plazo}
-                </p>
-                <details className="border-t border-border pt-3">
-                  <summary className="cursor-pointer text-sm font-semibold text-area">
-                    Qué incluye
-                  </summary>
-                  <dl className="mt-3 flex flex-col gap-3 text-sm text-muted-foreground">
-                    <div>
-                      <dt className="font-semibold text-foreground">Incluye</dt>
-                      <dd>{sol.incluye}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-foreground">Entregables</dt>
-                      <dd>{sol.entregables}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-foreground">Alcance</dt>
-                      <dd>{sol.alcance}</dd>
-                    </div>
-                  </dl>
-                </details>
-                {sol.entrada ? (
-                  <Tag tone="azul" className="self-start">
-                    Empezá acá
-                  </Tag>
-                ) : null}
-                {sol.estudio ? (
-                  <Tag tone="neutral" className="self-start">
-                    Suma al Estudio
-                  </Tag>
-                ) : null}
-                <div className="mt-auto flex flex-wrap items-center gap-3">
-                  <WhatsAppButton topic={sol.whatsapp} label="Pedir propuesta" size="default" />
-                  {paginaPorSolucion(sol.id) ? (
-                    <Link
-                      to="/consultoria/$slug"
-                      params={{ slug: paginaPorSolucion(sol.id)!.slug }}
-                      className="text-sm font-semibold text-area underline"
-                    >
-                      Ver detalle
-                    </Link>
-                  ) : null}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </ul>
+        <SolucionesGrid completa />
         <Reveal className="mt-6">
           <p className="text-sm text-muted-foreground">
             Diagnóstico abre el camino hacia Lanzamiento, Implementación o Expansión. 360 sostiene
@@ -778,7 +735,7 @@ function Consultoria() {
       </Section>
 
       {/* Selector de sector: controla "A quién le hablamos" y "Servicios" */}
-      <Tabs defaultValue="agro" className="block">
+      <Tabs defaultValue="pymes" className="block min-w-0">
         <div className="sticky top-[124px] z-20 border-b border-border bg-background/90 backdrop-blur-md sm:top-[140px]">
           <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3 sm:px-8">
             <p className="eyebrow w-full text-[11px] text-foreground sm:text-xs" aria-hidden="true">
@@ -786,13 +743,13 @@ function Consultoria() {
             </p>
             <TabsList
               aria-label="Elegí tu sector"
-              className="grid h-auto w-full grid-cols-2 gap-2 bg-transparent p-0 sm:flex sm:w-auto"
+              className="flex h-auto w-full min-w-0 justify-start gap-2 overflow-x-auto snap-x snap-mandatory bg-transparent p-0"
             >
               {SECTORS.map((s) => (
                 <TabsTrigger
                   key={s.v}
                   value={s.v}
-                  className="group/sector sector-boton flex h-auto min-h-12 items-center justify-start gap-2 rounded-2xl border-2 border-area/60 bg-card px-3 py-2 sm:min-h-14 sm:gap-3 sm:px-4 sm:py-2.5 text-left text-foreground shadow-none transition-[background-color,border-color,transform] hover:-translate-y-0.5 hover:border-area active:translate-y-0 data-[state=active]:border-area data-[state=active]:bg-area data-[state=active]:text-area-foreground data-[state=active]:shadow-none sm:min-w-56"
+                  className="group/sector sector-boton flex shrink-0 snap-start h-auto min-h-12 items-center justify-start gap-2 rounded-2xl border-2 border-area/60 bg-card px-3 py-2 sm:min-h-14 sm:gap-3 sm:px-4 sm:py-2.5 text-left text-foreground shadow-none transition-[background-color,border-color,transform] hover:-translate-y-0.5 hover:border-area active:translate-y-0 data-[state=active]:border-area data-[state=active]:bg-area data-[state=active]:text-area-foreground data-[state=active]:shadow-none sm:min-w-56"
                 >
                   <s.icon
                     className="h-5 w-5 shrink-0 text-area group-data-[state=active]/sector:text-area-foreground"
@@ -800,9 +757,7 @@ function Consultoria() {
                   />
                   <span className="flex min-w-0 flex-col">
                     <span className="text-[13px] font-bold leading-tight sm:text-sm">{s.l}</span>
-                    <span className="hidden text-xs font-medium leading-tight opacity-75 sm:block">
-                      {s.sub}
-                    </span>
+                    <span className="text-xs font-medium leading-tight opacity-75">{s.sub}</span>
                   </span>
                   <CheckCircle2
                     className="ml-auto hidden h-5 w-5 shrink-0 sm:group-data-[state=active]/sector:block"
@@ -813,6 +768,43 @@ function Consultoria() {
             </TabsList>
           </div>
         </div>
+
+        {SECTORES_NUEVOS.map((sector) => (
+          <TabsContent key={sector.v} value={sector.v} className="mt-0">
+            <section
+              className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-16"
+              aria-label={sector.titulo}
+            >
+              <div className="grid gap-4 md:grid-cols-3">
+                {[
+                  { titulo: "Te pasa", texto: sector.pasa },
+                  { titulo: "Qué hacemos", texto: sector.hacemos },
+                  { titulo: "Empezá por", texto: sector.entrada },
+                ].map((tarjeta, i) => (
+                  <Reveal key={tarjeta.titulo} delay={i * 70}>
+                    <article className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6">
+                      <h3 className="text-lg font-bold text-foreground">{tarjeta.titulo}</h3>
+                      {i === 2 ? (
+                        <Link
+                          to="/consultoria"
+                          hash={`solucion-${sector.solucion}`}
+                          className="text-sm font-semibold text-area underline underline-offset-4"
+                        >
+                          {tarjeta.texto}
+                        </Link>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">{tarjeta.texto}</p>
+                      )}
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+              <Reveal className="mt-6">
+                <WhatsAppButton topic="consultoria" label="Pedir propuesta" />
+              </Reveal>
+            </section>
+          </TabsContent>
+        ))}
 
         <TabsContent value="agro" className="mt-0">
           {/* Hero de la pestaña Agro */}
@@ -941,7 +933,9 @@ function Consultoria() {
         </div>
       </Section>
       {/* Diferencial: el estudio creativo propio */}
-      <DiferencialEstudio />
+      <div className="overflow-x-clip">
+        <DiferencialEstudio />
+      </div>
 
       {/* Cómo trabajamos */}
       <Section

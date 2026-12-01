@@ -2,6 +2,22 @@ import { describe, expect, it } from "vitest";
 import { MANUAL_URL, WHATSAPP_NUMBER, buildWhatsAppLink } from "@/config/site";
 
 describe("WhatsApp links", () => {
+  it("abre la consulta para crear una marca", () => {
+    const link = buildWhatsAppLink("marca-idea");
+    expect(link).not.toBeNull();
+    expect(new URL(link ?? "https://example.invalid").searchParams.get("text")).toBe(
+      "Hola FNX, tengo una idea y quiero crear mi marca",
+    );
+    expect(buildWhatsAppLink("marca-idea", "")).toBeNull();
+  });
+  it("abre una consulta distinta para un negocio existente", () => {
+    const link = buildWhatsAppLink("marca-negocio");
+    expect(link).not.toBeNull();
+    expect(new URL(link ?? "https://example.invalid").searchParams.get("text")).toBe(
+      "Hola FNX, ya tengo un negocio y quiero mejorar mi marca",
+    );
+    expect(buildWhatsAppLink("marca-negocio", "")).toBeNull();
+  });
   it("returns no link while the number is empty", () => {
     expect(buildWhatsAppLink("marca", "")).toBeNull();
   });

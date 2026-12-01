@@ -6,28 +6,12 @@ import {
   ClipboardList,
   FileCheck2,
   FileSignature,
-  FolderKanban,
   FolderOpen,
-  Handshake,
   MessagesSquare,
-  RefreshCw,
-  Rocket,
-  Search,
-  TrendingUp,
-  Users,
-  type LucideIcon,
 } from "lucide-react";
 import { InstagramButton, InstagramDuo } from "@/components/fnx/InstagramButton";
 import { useEffect, useRef } from "react";
-import {
-  IconBadge,
-  Headline,
-  Pieces,
-  Reveal,
-  Section,
-  Tag,
-  type Icono3DNombre,
-} from "@/components/fnx/primitives";
+import { IconBadge, Headline, Pieces, Reveal, Section } from "@/components/fnx/primitives";
 import { EmailButton } from "@/components/fnx/EmailButton";
 import { WhatsAppButton } from "@/components/fnx/WhatsAppButton";
 import { ContactoForm } from "@/components/fnx/ContactoForm";
@@ -37,8 +21,10 @@ import { Puertas } from "@/components/fnx/Puertas";
 import { DiferencialEstudio } from "@/components/fnx/DiferencialEstudio";
 
 import { pageUrl, OG_IMAGE_META } from "@/config/site";
-import { SOLUCIONES, type Solucion } from "@/data/soluciones";
-import { trackEvent } from "@/lib/track";
+import { SolucionesGrid } from "@/components/fnx/SolucionesGrid";
+import { FaqLista } from "@/components/fnx/FaqLista";
+import { FAQ_INICIO } from "@/data/comunicacion-faq";
+import { faqLd } from "@/lib/seo";
 
 const CHAT_INICIO = [
   {
@@ -78,6 +64,12 @@ export const Route = createFileRoute("/")({
       ...OG_IMAGE_META,
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({ "@context": "https://schema.org", ...faqLd(FAQ_INICIO) }),
+      },
+    ],
     links: [
       { rel: "canonical", href: pageUrl("/") },
       // La imagen del fondo del inicio es lo más grande de la pantalla en celular: se pide primero.
@@ -112,24 +104,6 @@ const STEPS = [
     text: "Con alcance, equipo, entregables, plazos y lo que no incluye. No empezamos sin tu aceptación.",
   },
 ];
-
-const IMG_SOLUCION: Record<Solucion["id"], Icono3DNombre> = {
-  diagnostic: "diagnostico",
-  start: "lanzamiento",
-  project: "implementacion",
-  growth: "expansion",
-  plan360: "plan360",
-  partnerships: "alianzas",
-};
-
-const ICONOS_SOLUCION: Record<Solucion["id"], LucideIcon> = {
-  diagnostic: Search,
-  start: Rocket,
-  project: FolderKanban,
-  growth: TrendingUp,
-  plan360: RefreshCw,
-  partnerships: Handshake,
-};
 
 /** Parallax leve: la foto baja más lento que el scroll. */
 function useParallax<T extends HTMLElement>(factor = 0.18, max = 90) {
@@ -194,7 +168,7 @@ function Home() {
 
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-8 pt-5 md:gap-5 md:px-5 sm:px-8 sm:pt-14 lg:pt-12">
           <h1 id="hero-titulo" className="eyebrow text-area">
-            Firma de desarrollo empresarial y estudio creativo en Mendoza y San Juan
+            Desarrollo empresarial y estudio creativo · Sedes en San Juan y Mendoza
           </h1>
           <Headline
             as="p"
@@ -205,8 +179,8 @@ function Home() {
           />
           <Reveal delay={120}>
             <p className="max-w-xl text-sm text-muted-foreground md:text-lg">
-              Con estudio creativo propio y una red de especialistas verificados, trabajamos en todo
-              el país. Elegí por dónde empezar y te respondemos por WhatsApp.
+              Firma multidisciplinaria de desarrollo empresarial, con estudio creativo propio y una
+              red de especialistas verificados. Trabajamos en todo el país. Elegí por dónde empezar.
             </p>
           </Reveal>
           <Reveal delay={200}>
@@ -229,6 +203,60 @@ function Home() {
         </div>
       </section>
 
+      <div data-area="consultoria">
+        <Section
+          id="rubros"
+          eyebrow="Para quién trabajamos"
+          lead="Elegí tu rubro y te decimos"
+          accent="por dónde empezar."
+        >
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
+            {[
+              {
+                titulo: "Pymes y servicios",
+                texto: "Diagnóstico, procesos, captación de clientes y profesionalización.",
+                entrada: "FNX Diagnóstico",
+              },
+              {
+                titulo: "Agroindustria",
+                texto: "Planificación, tecnificación, riego y gestión productiva.",
+                entrada: "FNX Diagnóstico o FNX Implementación",
+              },
+              {
+                titulo: "Industria y minería",
+                texto:
+                  "Desarrollo comercial B2B, búsqueda de proveedores, representación y alianzas.",
+                entrada: "FNX Expansión",
+              },
+              {
+                titulo: "Comercio y turismo",
+                texto: "Marca, canales digitales y ventas, junto al Estudio.",
+                entrada: "FNX Diagnóstico",
+              },
+              {
+                titulo: "Emprendedores e inversores",
+                texto: "Prefactibilidad, presupuesto y plan de lanzamiento.",
+                entrada: "FNX Lanzamiento",
+              },
+            ].map((rubro, i) => (
+              <Reveal as="li" key={rubro.titulo} delay={i * 70}>
+                <article className="spot neon-card flex h-full min-w-0 flex-col gap-4 rounded-2xl border border-border bg-card p-6">
+                  <h3 className="text-lg font-bold text-foreground">{rubro.titulo}</h3>
+                  <p className="text-sm text-muted-foreground">{rubro.texto}</p>
+                  <Link
+                    to="/consultoria"
+                    hash="soluciones"
+                    className="mt-auto text-sm font-semibold text-area underline underline-offset-4"
+                  >
+                    Empezá por {rubro.entrada}
+                  </Link>
+                </article>
+              </Reveal>
+            ))}
+          </ul>
+        </Section>
+      </div>
+
       {/* Propuesta de valor */}
       <section
         aria-labelledby="valor-titulo"
@@ -239,15 +267,14 @@ function Home() {
           <Reveal className="flex max-w-xl flex-col gap-6 lg:max-w-[44%]">
             <Headline
               id="valor-titulo"
-              lead="Estrategia, proyectos"
-              accent="y marca."
+              lead="Resultados,"
+              accent="no una lista de servicios."
               className="max-w-4xl text-5xl sm:text-7xl lg:text-6xl xl:text-7xl"
             />
             <p className="max-w-xl text-lg text-muted-foreground">
-              Integramos estrategia, creatividad y desarrollo para acompañar a las empresas desde la
-              primera idea hasta su crecimiento. Consultoría ordena y ejecuta tu proyecto. Estudio
-              construye tu marca: identidad, video, tienda online y redes. Salud te acompaña en el
-              trámite del REPROCANN. Noticias te cuenta lo que pasa en tu rubro, con fuentes.
+              Una necesidad, una solución coordinada y entregables claros. Consultoría ordena y
+              ejecuta tu proyecto. Estudio construye tu marca. La red de especialistas verificados
+              suma lo que requiere matrícula.
             </p>
           </Reveal>
         </div>
@@ -261,8 +288,8 @@ function Home() {
         <Section
           id="soluciones"
           eyebrow="FNX Consultoría"
-          lead="Una solución"
-          accent="para cada etapa."
+          lead="Por dónde"
+          accent="empezar."
           tldr="Empezá por un FNX Diagnóstico o por la charla de 15 minutos sin costo. Cada solución tiene alcance, entregables y plazo orientativo por escrito."
           footer={
             <Button asChild variant="area" size="lg">
@@ -270,60 +297,13 @@ function Home() {
             </Button>
           }
         >
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {SOLUCIONES.map((s, i) => (
-              <Reveal as="li" key={s.id} delay={i * 70}>
-                <div className="spot neon-card flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6">
-                  <div className="flex items-center justify-between">
-                    <span className="headline text-5xl text-area">{s.n}</span>
-                    <IconBadge icon={ICONOS_SOLUCION[s.id]} img={IMG_SOLUCION[s.id]} />
-                  </div>
-                  <div>
-                    <p className="eyebrow text-muted-foreground">{s.etapa}</p>
-                    <h3 className="text-lg font-bold text-foreground">{s.nombre}</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground">{s.frase}</p>
-                  <details className="border-t border-border pt-3">
-                    <summary className="cursor-pointer text-sm font-semibold text-area">
-                      Qué incluye
-                    </summary>
-                    <dl className="mt-3 flex flex-col gap-3 text-sm text-muted-foreground">
-                      <div>
-                        <dt className="font-semibold text-foreground">Incluye</dt>
-                        <dd>{s.incluye}</dd>
-                      </div>
-                      <div>
-                        <dt className="font-semibold text-foreground">Entregables</dt>
-                        <dd>{s.entregables}</dd>
-                      </div>
-                      <div>
-                        <dt className="font-semibold text-foreground">Plazo orientativo</dt>
-                        <dd>{s.plazo}</dd>
-                      </div>
-                      <div>
-                        <dt className="font-semibold text-foreground">Alcance</dt>
-                        <dd>{s.alcance}</dd>
-                      </div>
-                    </dl>
-                  </details>
-                  {s.entrada ? (
-                    <Tag tone="azul" className="mt-auto self-start">
-                      Empezá acá
-                    </Tag>
-                  ) : null}
-                  {s.estudio ? (
-                    <Tag tone="neutral" className="mt-auto self-start">
-                      Suma al Estudio
-                    </Tag>
-                  ) : null}
-                </div>
-              </Reveal>
-            ))}
-          </ul>
+          <SolucionesGrid />
         </Section>
       </div>
       {/* Diferencial: el estudio creativo propio */}
-      <DiferencialEstudio />
+      <div className="overflow-x-clip">
+        <DiferencialEstudio />
+      </div>
 
       {/* Prueba de marca: las 5 señales se encienden de a una y la luz lleva hasta el botón */}
       <Section
@@ -408,13 +388,22 @@ function Home() {
         </Reveal>
       </Section>
 
+      <Section
+        id="preguntas-inicio"
+        eyebrow="Preguntas frecuentes"
+        lead="Lo que más nos"
+        accent="preguntan."
+      >
+        <FaqLista items={FAQ_INICIO} />
+      </Section>
+
       {/* Instagram */}
       <Section
         id="instagram"
         eyebrow="Instagram"
-        lead="Tres cuentas,"
-        accent="un equipo."
-        tldr="@fnx.estudio muestra cómo nace cada marca. FNX Noticias cuenta lo que pasa en marketing, negocios, emprendimiento y sector regulado. @fnx.salud orienta a mayores de 18."
+        lead="Una cuenta por área,"
+        accent="un mismo equipo."
+        tldr="@fnx.estudio muestra marca y marketing. FNX Consultoría llega pronto con desarrollo de negocios. @fnx.salud orienta a mayores de 18. FNX Noticias cuenta lo que pasa, con fuentes."
       >
         <Reveal>
           <InstagramDuo />

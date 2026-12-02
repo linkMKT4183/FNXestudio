@@ -93,7 +93,7 @@ function NareAvatar({ className }: { className?: string | undefined }) {
     <span
       aria-hidden="true"
       className={cn(
-        "nare-n font-display flex shrink-0 items-center justify-center rounded-full bg-area leading-none text-area-foreground",
+        "nare-n flex shrink-0 items-center justify-center rounded-full bg-area font-sans font-extrabold leading-none text-area-foreground",
         className,
       )}
     >

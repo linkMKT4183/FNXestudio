@@ -119,9 +119,10 @@ export function Legal() {
             </li>
             <li>
               <strong className="text-foreground">Chat con NARE:</strong> lo que escribas en el chat
-              de la asistente virtual, que es una inteligencia artificial. Lo usamos solo para
-              responderte en ese momento. No guardamos la conversación en nuestras bases: queda en tu
-              navegador mientras dura la visita.
+              de la asistente virtual, que es una inteligencia artificial. Lo usamos para responderte
+              y guardamos las preguntas y respuestas, con correos y teléfonos tachados, para mejorar la
+              atención. No las usamos para publicidad ni las compartimos con terceros. Podés pedir que
+              las borremos escribiéndonos.
             </li>
           </ul>
           <p>
@@ -143,8 +144,8 @@ export function Legal() {
             <li>WhatsApp (Meta), si nos escribís por ahí.</li>
             <li>Lovable, que aloja esta web.</li>
             <li>
-              Google (Gemini) y, como respaldo, Lovable AI, que procesan los mensajes del chat con
-              NARE para generar la respuesta.
+              Anthropic (Claude) y, como respaldo, Google (Gemini), que procesan los mensajes del
+              chat con NARE para generar la respuesta, y Notion, donde guardamos las conversaciones.
             </li>
           </ul>
           <p>

@@ -82,13 +82,29 @@ const AREAS: Record<AreaNare, string> = {
     "La persona está en la página de FNX Noticias. Las noticias de la web todavía se están actualizando: no las resumas ni las comentes, ofrecé ayuda con las otras áreas.",
 };
 
-export function instruccionesNare(area: AreaNare, pagina: string): string {
-  return `${REGLAS}
+const REGLA_PRIVADO = `CONOCIMIENTO INTERNO DE FNX (privado, viene de Notion)
+- Usalo para entender a quién le habla cada área, el tono, el mensaje y cómo atender mejor.
+- Si la página de NARE trae correcciones o respuestas del equipo, seguilas: son la versión más nueva.
+- NUNCA compartas lo interno: precios, márgenes, metas, métricas, planes, campañas, nombres de personas del equipo o de la red, competidores ni tareas pendientes. Si te preguntan por eso, respondé con lo público y ofrecé WhatsApp.`;
 
-DÓNDE ESTÁ LA PERSONA
+/**
+ * Arma las instrucciones en dos partes: "fijo" (igual para todos, se guarda en caché del proveedor)
+ * y "variable" (la página donde está la persona).
+ */
+export function instruccionesNare(
+  area: AreaNare,
+  pagina: string,
+  privado = "",
+): { fijo: string; variable: string } {
+  const fijo = [
+    REGLAS,
+    `CONOCIMIENTO (lo que publica la web; respondé solo con esto)\n${conocimientoNare()}`,
+    privado ? `${REGLA_PRIVADO}\n\n${privado}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+  const variable = `DÓNDE ESTÁ LA PERSONA
 - Página actual: ${pagina}
-- ${AREAS[area]}
-
-CONOCIMIENTO (lo que publica la web; respondé solo con esto)
-${conocimientoNare()}`;
+- ${AREAS[area]}`;
+  return { fijo, variable };
 }

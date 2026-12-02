@@ -26,6 +26,7 @@ const SALUDO = "Hola, soy NARE, la asistente virtual de FNX. ¿En qué te ayudo?
 const MAX_PREGUNTAS = 20;
 const KEY_OK = "fnx-nare-aviso";
 const KEY_CHAT = "fnx-nare-chat";
+const KEY_REGISTRO = "fnx-nare-registro";
 
 const SUGERENCIAS: Record<string, string[]> = {
   estudio: [
@@ -130,6 +131,7 @@ export function Nare() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [texto, setTexto] = useState("");
   const [cargando, setCargando] = useState(false);
+  const registroRef = useRef<string | undefined>(undefined);
   const listaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const botonRef = useRef<HTMLButtonElement>(null);
@@ -138,6 +140,7 @@ export function Nare() {
   useEffect(() => {
     setAceptado(leer(KEY_OK, false, "local"));
     setMsgs(leer<Msg[]>(KEY_CHAT, [], "session"));
+    registroRef.current = leer<string | undefined>(KEY_REGISTRO, undefined, "session");
   }, []);
 
   useEffect(() => {
@@ -181,10 +184,20 @@ export function Nare() {
         body: JSON.stringify({
           area,
           page: pathname,
+          registro: registroRef.current,
           messages: historial.slice(-16).map(({ role, content }) => ({ role, content })),
         }),
       });
-      const data = (await res.json()) as { reply?: string; whatsapp?: boolean; fallback?: boolean };
+      const data = (await res.json()) as {
+        reply?: string;
+        whatsapp?: boolean;
+        fallback?: boolean;
+        registro?: string;
+      };
+      if (data.registro && data.registro !== registroRef.current) {
+        registroRef.current = data.registro;
+        guardar(KEY_REGISTRO, data.registro, "session");
+      }
       if (!res.ok || !data.reply) throw new Error("sin respuesta");
       const { content, wa } = separarWhatsApp(data.reply);
       setMsgs((prev) => [
@@ -228,7 +241,17 @@ export function Nare() {
     trackEvent("nare_abrir", { area, page: pathname });
   };
 
-  const clickWa = () => trackEvent("whatsapp_click", { origen: "nare", area, page: pathname });
+  const clickWa = () => {
+    trackEvent("whatsapp_click", { origen: "nare", area, page: pathname });
+    if (registroRef.current) {
+      void fetch("/api/nare", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ evento: "whatsapp", registro: registroRef.current }),
+        keepalive: true,
+      }).catch(() => undefined);
+    }
+  };
 
   return (
     <>
@@ -288,7 +311,8 @@ export function Nare() {
                 que publica la web y te paso con el equipo por WhatsApp cuando quieras avanzar.
               </p>
               <p className="text-xs text-muted-foreground">
-                No compartas DNI, datos bancarios ni datos de salud por este chat. Tratamos lo que
+                No compartas DNI, datos bancarios ni datos de salud por este chat. Guardamos las
+                preguntas, con correos y teléfonos tachados, para mejorar la atención. Tratamos lo que
                 escribas según la Ley 25.326 de Protección de Datos Personales.{" "}
                 <a href="/legal" className="underline underline-offset-2 hover:text-foreground">
                   Ver política de privacidad
@@ -411,8 +435,8 @@ export function Nare() {
                   </button>
                 </div>
                 <p className="mt-2 text-center text-[0.68rem] leading-snug text-muted-foreground">
-                  NARE es una inteligencia artificial y puede equivocarse. Tratamos tus datos según
-                  la Ley 25.326.
+                  NARE es una inteligencia artificial y puede equivocarse. Guardamos las preguntas
+                  para mejorar la atención (Ley 25.326).
                 </p>
               </form>
             </>

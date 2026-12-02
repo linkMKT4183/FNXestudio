@@ -1,31 +1,21 @@
 /**
  * NARE · respuesta del chat (POST /api/nare).
- * Usa la cuenta propia de Google Gemini (secreto GEMINI_API_KEY, de Google AI Studio):
- * así las charlas NO gastan créditos de Lovable. Lovable AI (LOVABLE_API_KEY) queda apagada salvo que
- * se cargue el secreto NARE_USAR_LOVABLE = si, porque gasta los créditos con los que se edita la web. Las claves viven solo en el servidor: nunca llegan al navegador.
- * Si no hay clave o la IA no responde, devuelve un aviso y el chat ofrece WhatsApp.
+ * IA, en este orden (la primera que tenga clave cargada en Secrets de Lovable):
+ *   1. Claude, de Anthropic (ANTHROPIC_API_KEY). No gasta créditos de Lovable; se paga por uso en la consola de Anthropic.
+ *   2. Gemini, de Google (GEMINI_API_KEY). Respaldo; no gasta créditos de Lovable.
+ *   3. Lovable AI (LOVABLE_API_KEY), solo si NARE_USAR_LOVABLE = si, porque gasta los créditos con los que se edita la web.
+ * Con NOTION_TOKEN, además lee lo privado de Notion (estrategias) y guarda cada conversación en "NARE · Conversaciones".
+ * Las claves viven solo en el servidor: nunca llegan al navegador.
+ * Si ninguna IA responde, devuelve un aviso y el chat ofrece WhatsApp.
  */
 import { createFileRoute } from "@tanstack/react-router";
 import { instruccionesNare, type AreaNare } from "@/lib/nare-prompt";
+import { conocimientoPrivado, marcarWhatsApp, registrarConversacion } from "@/lib/nare-notion";
 
-/** Proveedores en orden de preferencia. Los dos aceptan el mismo formato de pedido. */
-const PROVEEDORES = [
-  {
-    nombre: "Gemini (cuenta propia)",
-    clave: "GEMINI_API_KEY",
-    url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-    modelo: "gemini-2.5-flash",
-  },
-  {
-    nombre: "Lovable AI",
-    clave: "LOVABLE_API_KEY",
-    url: "https://ai.gateway.lovable.dev/v1/chat/completions",
-    modelo: "google/gemini-2.5-flash",
-  },
-] as const;
 const MAX_MENSAJES = 16;
 const MAX_LARGO = 800;
 const AREAS: AreaNare[] = ["estudio", "consultoria", "salud", "noticias"];
+const MODELO_CLAUDE = "claude-haiku-5-5";
 
 type Rol = "user" | "assistant";
 interface Mensaje {
@@ -40,12 +30,15 @@ const json = (data: unknown, status = 200) =>
   });
 
 /** Respuesta de respaldo: el chat la muestra con el botón de WhatsApp. */
-const RESPALDO = {
-  reply:
-    "En este momento no puedo responder. Escribinos por WhatsApp y te contesta el equipo de FNX, de lunes a sábado de 8 a 22.",
-  whatsapp: true,
-  fallback: true,
-};
+const RESPALDO_TEXTO =
+  "En este momento no puedo responder. Escribinos por WhatsApp y te contesta el equipo de FNX, de lunes a sábado de 8 a 22.";
+
+function leerEnv(nombre: string): string | undefined {
+  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
+    ?.env;
+  const valor = env?.[nombre]?.trim();
+  return valor ? valor : undefined;
+}
 
 function leerMensajes(valor: unknown): Mensaje[] | null {
   if (!Array.isArray(valor) || valor.length === 0) return null;
@@ -61,22 +54,134 @@ function leerMensajes(valor: unknown): Mensaje[] | null {
   return mensajes;
 }
 
-function leerEnv(nombre: string): string | undefined {
-  const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
-    ?.env;
-  const valor = env?.[nombre]?.trim();
-  return valor ? valor : undefined;
+/* ---------- Proveedores de IA ---------- */
+
+interface Pedido {
+  fijo: string;
+  variable: string;
+  mensajes: Mensaje[];
 }
+
+async function conClaude(clave: string, p: Pedido): Promise<string | undefined> {
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "x-api-key": clave,
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      model: MODELO_CLAUDE,
+      max_tokens: 700,
+      // La parte fija se guarda en caché: las preguntas siguientes salen mucho más baratas.
+      system: [
+        { type: "text", text: p.fijo, cache_control: { type: "ephemeral" } },
+        { type: "text", text: p.variable },
+      ],
+      messages: p.mensajes,
+    }),
+  });
+  if (!res.ok) {
+    console.error("NARE: Claude respondió", res.status, await res.text().catch(() => ""));
+    return undefined;
+  }
+  const data = (await res.json()) as { content?: { type: string; text?: string }[] };
+  return data.content
+    ?.filter((c) => c.type === "text")
+    .map((c) => c.text ?? "")
+    .join("")
+    .trim();
+}
+
+async function conCompatibleOpenAI(
+  nombre: string,
+  url: string,
+  modelo: string,
+  clave: string,
+  p: Pedido,
+): Promise<string | undefined> {
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: modelo,
+      messages: [{ role: "system", content: `${p.fijo}\n\n${p.variable}` }, ...p.mensajes],
+    }),
+  });
+  if (!res.ok) {
+    console.error(`NARE: ${nombre} respondió`, res.status, await res.text().catch(() => ""));
+    return undefined;
+  }
+  const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
+  return data.choices?.[0]?.message?.content?.trim();
+}
+
+async function responder(p: Pedido): Promise<string | undefined> {
+  const intentos: (() => Promise<string | undefined>)[] = [];
+  const claude = leerEnv("ANTHROPIC_API_KEY");
+  if (claude) intentos.push(() => conClaude(claude, p));
+  const gemini = leerEnv("GEMINI_API_KEY");
+  if (gemini)
+    intentos.push(() =>
+      conCompatibleOpenAI(
+        "Gemini",
+        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "gemini-2.5-flash",
+        gemini,
+        p,
+      ),
+    );
+  const lovable = leerEnv("LOVABLE_API_KEY");
+  if (lovable && leerEnv("NARE_USAR_LOVABLE")?.toLowerCase() === "si")
+    intentos.push(() =>
+      conCompatibleOpenAI(
+        "Lovable AI",
+        "https://ai.gateway.lovable.dev/v1/chat/completions",
+        "google/gemini-2.5-flash",
+        lovable,
+        p,
+      ),
+    );
+  if (!intentos.length) {
+    console.error("NARE: no hay ninguna clave de IA en los secretos (ANTHROPIC_API_KEY o GEMINI_API_KEY).");
+    return undefined;
+  }
+  for (const intento of intentos) {
+    try {
+      const texto = await intento();
+      if (texto) return texto;
+    } catch (error) {
+      console.error("NARE: error al llamar a la IA", error);
+    }
+  }
+  return undefined;
+}
+
+/* ---------- Ruta ---------- */
 
 export const Route = createFileRoute("/api/nare")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        let body: { messages?: unknown; area?: unknown; page?: unknown };
+        let body: {
+          messages?: unknown;
+          area?: unknown;
+          page?: unknown;
+          registro?: unknown;
+          evento?: unknown;
+        };
         try {
           body = (await request.json()) as typeof body;
         } catch {
           return json({ error: "Pedido inválido" }, 400);
+        }
+
+        const registro = typeof body.registro === "string" ? body.registro.slice(0, 40) : undefined;
+
+        // Aviso del chat: la persona tocó "Seguir por WhatsApp".
+        if (body.evento === "whatsapp") {
+          if (registro) await marcarWhatsApp(registro);
+          return json({ ok: true });
         }
 
         const mensajes = leerMensajes(body.messages);
@@ -88,45 +193,24 @@ export const Route = createFileRoute("/api/nare")({
             ? body.page.slice(0, 80)
             : "/";
 
-        // Lovable AI gasta los mismos créditos con los que se edita la web: solo se usa si se pide
-        // a propósito con el secreto NARE_USAR_LOVABLE = si.
-        const usarLovable = leerEnv("NARE_USAR_LOVABLE")?.toLowerCase() === "si";
-        const disponibles = PROVEEDORES.flatMap((p) => {
-          if (p.clave === "LOVABLE_API_KEY" && !usarLovable) return [];
-          const clave = leerEnv(p.clave);
-          return clave ? [{ ...p, valor: clave }] : [];
-        });
-        if (!disponibles.length) {
-          console.error("NARE: falta GEMINI_API_KEY (o LOVABLE_API_KEY) en los secretos de Lovable.");
-          return json(RESPALDO);
-        }
+        const privado = await conocimientoPrivado();
+        const { fijo, variable } = instruccionesNare(area, pagina, privado);
+        const texto = await responder({ fijo, variable, mensajes });
 
-        const sistema = instruccionesNare(area, pagina);
-        for (const p of disponibles) {
-          try {
-            const res = await fetch(p.url, {
-              method: "POST",
-              headers: { Authorization: `Bearer ${p.valor}`, "Content-Type": "application/json" },
-              body: JSON.stringify({
-                model: p.modelo,
-                messages: [{ role: "system", content: sistema }, ...mensajes],
-              }),
-            });
-            if (!res.ok) {
-              // 429: demasiados pedidos o límite gratis · 402: sin créditos · 400/401/403: clave mal cargada.
-              console.error(`NARE: ${p.nombre} respondió`, res.status, await res.text().catch(() => ""));
-              continue;
-            }
-            const data = (await res.json()) as {
-              choices?: { message?: { content?: string } }[];
-            };
-            const texto = data.choices?.[0]?.message?.content?.trim();
-            if (texto) return json({ reply: texto });
-          } catch (error) {
-            console.error(`NARE: error al llamar a ${p.nombre}`, error);
-          }
-        }
-        return json(RESPALDO);
+        const reply = texto ?? RESPALDO_TEXTO;
+        const nuevoRegistro = await registrarConversacion({
+          registro,
+          area,
+          pagina,
+          mensajes: [...mensajes, { role: "assistant", content: reply }],
+          sinRespuesta: !texto,
+        });
+
+        return json(
+          texto
+            ? { reply, registro: nuevoRegistro }
+            : { reply, whatsapp: true, fallback: true, registro: nuevoRegistro },
+        );
       },
     },
   },

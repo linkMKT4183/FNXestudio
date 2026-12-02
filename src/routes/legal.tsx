@@ -143,8 +143,8 @@ export function Legal() {
             <li>WhatsApp (Meta), si nos escribís por ahí.</li>
             <li>Lovable, que aloja esta web.</li>
             <li>
-              Lovable AI y el proveedor de inteligencia artificial que usa (Google), que procesan los
-              mensajes del chat con NARE para generar la respuesta.
+              Google (Gemini) y, como respaldo, Lovable AI, que procesan los mensajes del chat con
+              NARE para generar la respuesta.
             </li>
           </ul>
           <p>

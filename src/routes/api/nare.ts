@@ -1,14 +1,28 @@
 /**
  * NARE · respuesta del chat (POST /api/nare).
- * Usa la IA de Lovable (Lovable AI Gateway) con la clave LOVABLE_API_KEY, que Lovable crea
- * al activar Cloud y la IA del proyecto. La clave vive solo en el servidor: nunca llega al navegador.
- * Si falta la clave o se terminan los créditos, responde con un aviso y el chat ofrece WhatsApp.
+ * Usa la cuenta propia de Google Gemini (secreto GEMINI_API_KEY, de Google AI Studio):
+ * así las charlas NO gastan créditos de Lovable. Lovable AI (LOVABLE_API_KEY) queda apagada salvo que
+ * se cargue el secreto NARE_USAR_LOVABLE = si, porque gasta los créditos con los que se edita la web. Las claves viven solo en el servidor: nunca llegan al navegador.
+ * Si no hay clave o la IA no responde, devuelve un aviso y el chat ofrece WhatsApp.
  */
 import { createFileRoute } from "@tanstack/react-router";
 import { instruccionesNare, type AreaNare } from "@/lib/nare-prompt";
 
-const GATEWAY = "https://ai.gateway.lovable.dev/v1/chat/completions";
-const MODELO = "google/gemini-2.5-flash";
+/** Proveedores en orden de preferencia. Los dos aceptan el mismo formato de pedido. */
+const PROVEEDORES = [
+  {
+    nombre: "Gemini (cuenta propia)",
+    clave: "GEMINI_API_KEY",
+    url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    modelo: "gemini-2.5-flash",
+  },
+  {
+    nombre: "Lovable AI",
+    clave: "LOVABLE_API_KEY",
+    url: "https://ai.gateway.lovable.dev/v1/chat/completions",
+    modelo: "google/gemini-2.5-flash",
+  },
+] as const;
 const MAX_MENSAJES = 16;
 const MAX_LARGO = 800;
 const AREAS: AreaNare[] = ["estudio", "consultoria", "salud", "noticias"];
@@ -47,10 +61,11 @@ function leerMensajes(valor: unknown): Mensaje[] | null {
   return mensajes;
 }
 
-function leerClave(): string | undefined {
+function leerEnv(nombre: string): string | undefined {
   const env = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
     ?.env;
-  return env?.LOVABLE_API_KEY;
+  const valor = env?.[nombre]?.trim();
+  return valor ? valor : undefined;
 }
 
 export const Route = createFileRoute("/api/nare")({
@@ -73,39 +88,45 @@ export const Route = createFileRoute("/api/nare")({
             ? body.page.slice(0, 80)
             : "/";
 
-        const clave = leerClave();
-        if (!clave) {
-          console.error("NARE: falta LOVABLE_API_KEY (activar Cloud y la IA en Lovable).");
+        // Lovable AI gasta los mismos créditos con los que se edita la web: solo se usa si se pide
+        // a propósito con el secreto NARE_USAR_LOVABLE = si.
+        const usarLovable = leerEnv("NARE_USAR_LOVABLE")?.toLowerCase() === "si";
+        const disponibles = PROVEEDORES.flatMap((p) => {
+          if (p.clave === "LOVABLE_API_KEY" && !usarLovable) return [];
+          const clave = leerEnv(p.clave);
+          return clave ? [{ ...p, valor: clave }] : [];
+        });
+        if (!disponibles.length) {
+          console.error("NARE: falta GEMINI_API_KEY (o LOVABLE_API_KEY) en los secretos de Lovable.");
           return json(RESPALDO);
         }
 
-        try {
-          const res = await fetch(GATEWAY, {
-            method: "POST",
-            headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json" },
-            body: JSON.stringify({
-              model: MODELO,
-              messages: [{ role: "system", content: instruccionesNare(area, pagina) }, ...mensajes],
-            }),
-          });
-
-          if (!res.ok) {
-            // 429: demasiados pedidos · 402: sin créditos de IA en Lovable.
-            console.error("NARE: la IA respondió", res.status, await res.text().catch(() => ""));
-            return json(RESPALDO);
+        const sistema = instruccionesNare(area, pagina);
+        for (const p of disponibles) {
+          try {
+            const res = await fetch(p.url, {
+              method: "POST",
+              headers: { Authorization: `Bearer ${p.valor}`, "Content-Type": "application/json" },
+              body: JSON.stringify({
+                model: p.modelo,
+                messages: [{ role: "system", content: sistema }, ...mensajes],
+              }),
+            });
+            if (!res.ok) {
+              // 429: demasiados pedidos o límite gratis · 402: sin créditos · 400/401/403: clave mal cargada.
+              console.error(`NARE: ${p.nombre} respondió`, res.status, await res.text().catch(() => ""));
+              continue;
+            }
+            const data = (await res.json()) as {
+              choices?: { message?: { content?: string } }[];
+            };
+            const texto = data.choices?.[0]?.message?.content?.trim();
+            if (texto) return json({ reply: texto });
+          } catch (error) {
+            console.error(`NARE: error al llamar a ${p.nombre}`, error);
           }
-
-          const data = (await res.json()) as {
-            choices?: { message?: { content?: string } }[];
-          };
-          const texto = data.choices?.[0]?.message?.content?.trim();
-          if (!texto) return json(RESPALDO);
-
-          return json({ reply: texto });
-        } catch (error) {
-          console.error("NARE: error al llamar a la IA", error);
-          return json(RESPALDO);
         }
+        return json(RESPALDO);
       },
     },
   },

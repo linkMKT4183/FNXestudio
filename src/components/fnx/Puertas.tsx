@@ -143,7 +143,7 @@ function PuertaBarra({ to, area, kicker, title, icon: Icon, img }: Puerta) {
             </span>
           ) : null}
         </span>
-        <span className="headline line-clamp-2 pt-[0.28em] text-[0.98rem] leading-[1.05] text-foreground md:text-[1.02rem]">
+        <span className="headline line-clamp-3 pt-[0.28em] text-[0.98rem] leading-[1.05] text-foreground md:text-[1.02rem]">
           {title}
         </span>
       </span>

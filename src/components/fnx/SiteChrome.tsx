@@ -249,8 +249,9 @@ export function BackToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       className={cn(
         "fixed right-4 z-30 inline-flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-lg backdrop-blur-md transition-[opacity,transform] duration-200 hover:border-area motion-reduce:transition-none",
-        // On the phone home page the WhatsApp bar sits at the bottom, so lift the button above it.
-        pathname === "/" ? "bottom-24 md:bottom-6" : "bottom-6",
+        // NARE's button sits at the bottom right, and on the phone home page the WhatsApp bar
+        // sits below it, so this button goes above both.
+        pathname === "/" ? "bottom-40 md:bottom-20" : "bottom-20",
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
       )}
     >

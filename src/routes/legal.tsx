@@ -117,6 +117,12 @@ export function Legal() {
               <strong className="text-foreground">WhatsApp y mail:</strong> lo que vos nos escribas,
               para responderte y armar una propuesta.
             </li>
+            <li>
+              <strong className="text-foreground">Chat con NARE:</strong> lo que escribas en el chat
+              de la asistente virtual, que es una inteligencia artificial. Lo usamos solo para
+              responderte en ese momento. No guardamos la conversación en nuestras bases: queda en tu
+              navegador mientras dura la visita.
+            </li>
           </ul>
           <p>
             Pedimos solo lo necesario. Ningún dato es obligatorio para navegar la web: si no querés
@@ -136,10 +142,14 @@ export function Legal() {
             <li>Gmail (Google), donde recibimos los mails.</li>
             <li>WhatsApp (Meta), si nos escribís por ahí.</li>
             <li>Lovable, que aloja esta web.</li>
+            <li>
+              Lovable AI y el proveedor de inteligencia artificial que usa (Google), que procesan los
+              mensajes del chat con NARE para generar la respuesta.
+            </li>
           </ul>
           <p>
             Algunos de estos servicios guardan la información en servidores fuera de la Argentina,
-            por ejemplo en Estados Unidos. Al mandarnos un formulario aceptás esa transferencia.
+            por ejemplo en Estados Unidos. Al mandarnos un formulario o usar el chat con NARE aceptás esa transferencia.
           </p>
           <p>
             Si un profesional de la red tiene que atender tu consulta, te avisamos antes de pasarle

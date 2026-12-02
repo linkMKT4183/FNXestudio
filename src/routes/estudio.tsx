@@ -214,7 +214,7 @@ function Estudio() {
       <Section id="dos-puertas" eyebrow="Dos puertas" lead="¿Desde dónde" accent="arrancás?">
         <div className="grid gap-4 md:grid-cols-2">
           <Reveal className="spot neon-card flex h-full flex-col items-start gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8">
-            <h3 className="text-xl font-bold text-foreground">Tengo una idea</h3>
+            <h3 id="marca-idea-titulo" className="text-xl font-bold text-foreground">Tengo una idea</h3>
             <p className="text-muted-foreground">
               Nombre, identidad y registro desde cero, para que tu marca salga bien desde el primer
               día.
@@ -225,7 +225,7 @@ function Estudio() {
             delay={70}
             className="spot neon-card flex h-full flex-col items-start gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8"
           >
-            <h3 className="text-xl font-bold text-foreground">Ya tengo un negocio</h3>
+            <h3 id="marca-negocio-titulo" className="text-xl font-bold text-foreground">Ya tengo un negocio</h3>
             <p className="text-muted-foreground">
               Renovación de marca, redes, video y tienda online, para que te vean como lo que sos.
             </p>

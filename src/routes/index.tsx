@@ -171,8 +171,7 @@ function Home() {
 
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-8 pt-5 md:gap-5 md:px-5 sm:px-8 sm:pt-14 lg:pt-12">
           <h1 id="hero-titulo" className="eyebrow text-area">
-            Desarrollo empresarial, consultoría, estudio creativo y agencia de marketing · Sedes en
-            San Juan y Mendoza
+            Desarrollo empresarial y estudio creativo · Sedes en San Juan y Mendoza
           </h1>
           <Headline
             as="p"
@@ -184,8 +183,7 @@ function Home() {
           <Reveal delay={120}>
             <p className="max-w-xl text-sm text-muted-foreground md:text-lg">
               Firma multidisciplinaria de desarrollo empresarial, con estudio creativo propio y una
-              red de especialistas verificados. Trabajamos en todo el país. Elegí por dónde empezar
-              y te respondemos por WhatsApp.
+              red de especialistas verificados. Trabajamos en todo el país. Elegí por dónde empezar.
             </p>
           </Reveal>
           <Reveal delay={200}>

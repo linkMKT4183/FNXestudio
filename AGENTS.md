@@ -22,3 +22,6 @@
 - Nunca se mezclan los colores de las áreas en una misma página. Cada página lleva el color de su área; el inicio va en naranja, y solo las puertas del hero, que identifican cada área, llevan el color de la suya. Lo pidió Nadin el 28/11 después de verlo mezclado.
 - Todo el texto de la web va en español. Los nombres de las soluciones de Consultoría también: FNX Diagnóstico, Lanzamiento, Implementación, Expansión, 360 y Alianzas.
 - La red se presenta como "red de especialistas verificados".
+
+- Home and Consultoría share SolucionesGrid, using the priority flag from solution data; this keeps ordering and detailed offers consistent.
+- Home and Estudio FAQs use shared plain data for both visible accordions and FAQPage metadata; this prevents divergent answers.

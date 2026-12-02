@@ -1,6 +1,6 @@
 import type { Pregunta } from "@/data/servicios";
 
-export const FAQ_INICIO: Pregunta[] = [
+export const FAQ_INICIO = [
   {
     question: "¿Qué es una firma de desarrollo empresarial?",
     answer:
@@ -25,9 +25,9 @@ export const FAQ_INICIO: Pregunta[] = [
     answer:
       "Depende del alcance. Después de la charla de 15 minutos te pasamos una propuesta por escrito, con alcance, entregables y precio.",
   },
-];
+] satisfies Pregunta[];
 
-export const FAQ_ESTUDIO: Pregunta[] = [
+export const FAQ_ESTUDIO = [
   {
     question: "¿Qué necesito para empezar?",
     answer:
@@ -59,4 +59,4 @@ export const FAQ_ESTUDIO: Pregunta[] = [
     answer:
       "Depende del alcance. Te pasamos una propuesta por escrito después de la charla de 15 minutos.",
   },
-];
+] satisfies Pregunta[];

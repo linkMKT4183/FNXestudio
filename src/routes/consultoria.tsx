@@ -604,13 +604,12 @@ function Consultoria() {
             className="text-6xl sm:text-8xl lg:text-8xl"
           />
           <p className="max-w-xl text-lg text-muted-foreground">
-            Diagnóstico, implementación de proyectos, desarrollo comercial y alianzas para empresas
-            de Cuyo y de todo el país. Un mismo equipo y una red de especialistas verificados.
-            Crecer en regla.
+            Diagnóstico, implementación de proyectos y desarrollo comercial para empresas de Cuyo y
+            de todo el país. Un mismo equipo y una red de especialistas verificados.
           </p>
           <p className="max-w-xl text-sm font-semibold text-foreground">
-            Para pymes y servicios, productores y agroindustria, industria y minería, comercio y
-            turismo, emprendedores e inversores.
+            Para pymes y servicios, agroindustria, industria y minería, comercio y turismo,
+            emprendedores e inversores.
           </p>
           <TenSeconds className="max-w-2xl">
             De la idea a la ejecución: te decimos por dónde empezar y quién lo hace.

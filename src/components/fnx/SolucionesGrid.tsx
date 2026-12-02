@@ -51,7 +51,7 @@ function SolucionCard({
           </Tag>
         ) : null}
         <div className="flex items-center justify-between">
-          <span className="headline text-5xl text-area">{numero}</span>
+          <span className={cn("headline text-area", completa || sol.prioridad ? "text-5xl" : "text-3xl")}>{numero}</span>
           <IconBadge icon={ICONOS[sol.id]} img={IMAGENES[sol.id]} />
         </div>
         <div>

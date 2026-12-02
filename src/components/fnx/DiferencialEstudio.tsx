@@ -59,6 +59,9 @@ export function DiferencialEstudio() {
               accent="creativo propio."
               className="text-5xl sm:text-6xl"
             />
+            <h3 className="max-w-lg text-base font-bold uppercase tracking-[0.12em] text-area">
+              Branding, diseño y marketing digital, en el mismo equipo.
+            </h3>
             <p className="max-w-lg text-lg text-foreground">
               No tenés que salir a buscar quién le ponga marca a tu proyecto.
             </p>

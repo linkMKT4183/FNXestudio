@@ -44,7 +44,10 @@ const CHAT_INICIO = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FNX · Firma de desarrollo empresarial en Mendoza y San Juan | Fénix Creativo" },
+      {
+        title:
+          "FNX · Consultoría, desarrollo empresarial y agencia de marketing en Mendoza y San Juan | Fénix Creativo",
+      },
       {
         name: "description",
         content:
@@ -168,7 +171,8 @@ function Home() {
 
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 pb-8 pt-5 md:gap-5 md:px-5 sm:px-8 sm:pt-14 lg:pt-12">
           <h1 id="hero-titulo" className="eyebrow text-area">
-            Desarrollo empresarial y estudio creativo · Sedes en San Juan y Mendoza
+            Desarrollo empresarial, consultoría, estudio creativo y agencia de marketing · Sedes en
+            San Juan y Mendoza
           </h1>
           <Headline
             as="p"

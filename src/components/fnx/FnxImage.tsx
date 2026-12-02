@@ -1,6 +1,17 @@
 import type { CSSProperties } from "react";
-import type { FnxImg } from "@/data/imagenes";
+import type { FnxImg, ImageArea } from "@/data/imagenes";
 import { cn } from "@/lib/utils";
+
+/**
+ * Contexto que se suma al texto alternativo para que Google entienda de qué servicio y lugar
+ * habla cada foto. Noticias no se toca: sus fotos conservan solo su descripción.
+ */
+const CONTEXTO_ALT: Partial<Record<ImageArea, string>> = {
+  estudio: "FNX Estudio, estudio de branding y diseño de marca en Mendoza y San Juan",
+  consultoria: "FNX Consultoría, consultoría empresarial para pymes en Mendoza y San Juan",
+  salud: "FNX Salud, orientación para el REPROCANN en Mendoza y San Juan (+18)",
+  general: "FNX · Fénix Creativo, desarrollo empresarial y estudio creativo",
+};
 
 /** Puntos hacia donde avanza la cámara: cada foto elige uno fijo según su nombre (igual en servidor y navegador). */
 const ORIGENES = ["50% 50%", "35% 40%", "65% 45%", "45% 65%", "60% 30%", "30% 60%"];
@@ -46,7 +57,7 @@ export function FnxImage({
       sizes={sizes}
       width={img.width}
       height={img.height}
-      alt={img.alt}
+      alt={CONTEXTO_ALT[img.area] ? `${img.alt} ${CONTEXTO_ALT[img.area]}.` : img.alt}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
       fetchPriority={priority ? "high" : undefined}

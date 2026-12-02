@@ -46,7 +46,7 @@ export function Logo({ className, as: Tag = "span" }: { className?: string; as?:
     <Tag className={cn("inline-block select-none leading-none", className)}>
       <img
         src={logoCrema}
-        alt="Fnx"
+        alt="Logo de FNX · Fénix Creativo"
         width={986}
         height={551}
         className="block h-[1.1em] w-auto"

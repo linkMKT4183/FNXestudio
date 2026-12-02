@@ -246,7 +246,7 @@ const FAQ = [
   },
 ];
 
-const TITULO = "REPROCANN: te acompañamos en el trámite | FNX Salud (+18)";
+const TITULO = "REPROCANN en Mendoza y San Juan: orientación y gestión (+18) | FNX Salud";
 const DESCRIPCION =
   "Te acompañamos a tramitar o renovar tu REPROCANN: consulta médica, documentación y seguimiento hasta tu certificado. Médicos y ONGs verificados. Solo mayores de 18 años.";
 
@@ -424,9 +424,11 @@ function Salud() {
               className="text-5xl sm:text-7xl xl:text-8xl"
             />
             <p className="max-w-xl text-lg text-muted-foreground">
-              Orientación en salud para mayores de 18. Te guiamos con tu REPROCANN, desde la consulta
-              médica hasta el certificado y su renovación, y te conectamos con profesionales de la
-              salud verificados. En Mendoza también te acompañamos con el registro provincial.
+              Orientación en salud para mayores de 18. El REPROCANN es el registro nacional que te
+              autoriza a cultivar cannabis con fines medicinales. Te guiamos con tu REPROCANN, desde
+              la consulta médica hasta el certificado y su renovación, y te conectamos con
+              profesionales de la salud verificados. En Mendoza también te acompañamos con el
+              registro provincial.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <WhatsAppButton topic="salud" label="Quiero hacer mi REPROCANN" pulse />

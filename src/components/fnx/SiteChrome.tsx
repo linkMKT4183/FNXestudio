@@ -352,6 +352,10 @@ export function SiteFooter() {
           <p className="text-sm text-muted-foreground">
             Sedes en San Juan y Mendoza · Todo el país
           </p>
+          <p className="text-sm text-muted-foreground">
+            Mendoza y San Juan, Argentina · Trabajamos en todo el país · WhatsApp{" "}
+            <span className="whitespace-nowrap text-foreground">+54 9 261 630-6508</span>
+          </p>
           <SocialLinks />
           <a
             href={buildPartnerInstagramLink("aro")}

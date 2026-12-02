@@ -48,7 +48,7 @@ const PUERTAS: Puerta[] = [
     to: "/salud",
     area: "salud",
     kicker: "FNX Salud · +18",
-    title: "Quiero hacer mi REPROCANN (+18)",
+    title: "Orientación en salud y tu REPROCANN",
     icon: HeartHandshake,
     img: "corazon",
   },

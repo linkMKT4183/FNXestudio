@@ -424,10 +424,9 @@ function Salud() {
               className="text-5xl sm:text-7xl xl:text-8xl"
             />
             <p className="max-w-xl text-lg text-muted-foreground">
-              El REPROCANN es el registro nacional que te autoriza a cultivar cannabis con fines
-              medicinales. Te guiamos desde la consulta médica hasta que tenés tu certificado, y te
-              avisamos cuando toca renovarlo. En Mendoza también te acompañamos con el registro
-              provincial.
+              Orientación en salud para mayores de 18. Te guiamos con tu REPROCANN, desde la consulta
+              médica hasta el certificado y su renovación, y te conectamos con profesionales de la
+              salud verificados. En Mendoza también te acompañamos con el registro provincial.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <WhatsAppButton topic="salud" label="Quiero hacer mi REPROCANN" pulse />

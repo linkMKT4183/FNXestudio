@@ -87,6 +87,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // Verificación de Bing Webmaster Tools (también está public/BingSiteAuth.xml).
+      { name: "msvalidate.01", content: "2852D8D1056A09B258F850897137D5F1" },
       { title: "FNX · Fénix Creativo" },
       {
         name: "description",

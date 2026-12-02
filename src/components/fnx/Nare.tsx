@@ -65,7 +65,7 @@ function separarWhatsApp(texto: string): { content: string; wa?: string | undefi
     wa: (m[1] ?? "")
       .replace(/^hola\s*fnx[,.]?\s*(vengo del chat con nare de la web[:.]?)?\s*/i, "")
       .trim()
-      .slice(0, 240),
+      .slice(0, 600),
   };
 }
 

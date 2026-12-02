@@ -87,12 +87,12 @@ export function buildMailtoLink(account: EmailAccountId, topic: EmailTopic): str
 export const SITE_URL = "https://fnxestudio.com";
 
 /** Imagen al compartir (1200×630, en public/). */
-export const OG_IMAGE_URL = `${SITE_URL}/og-fnx.jpg`;
+export const OG_IMAGE_URL = `${SITE_URL}/og-fnx-camino.jpg`;
 export const OG_IMAGE_META = [
   { property: "og:image", content: OG_IMAGE_URL },
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },
-  { property: "og:image:alt", content: "FNX · Fénix Creativo" },
+  { property: "og:image:alt", content: "FNX · Nosotros marcamos el camino. Para que te encuentren, te recuerden y te elijan." },
   { name: "twitter:image", content: OG_IMAGE_URL },
 ];
 

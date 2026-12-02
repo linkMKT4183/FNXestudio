@@ -49,7 +49,11 @@ async function notion(path: string, init: RequestInit = {}, ms = 6000): Promise<
         ...(init.headers ?? {}),
       },
     });
-    if (!res.ok) throw new Error(`Notion ${res.status}: ${await res.text().catch(() => "")}`);
+    if (!res.ok) {
+      // Ayuda a detectar una clave mal pegada sin mostrarla: solo el comienzo y el largo.
+      const pista = res.status === 401 ? ` (la clave empieza con "${t.slice(0, 4)}" y tiene ${t.length} caracteres)` : "";
+      throw new Error(`Notion ${res.status}${pista}: ${await res.text().catch(() => "")}`);
+    }
     return await res.json();
   } finally {
     clearTimeout(timer);

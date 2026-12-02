@@ -62,6 +62,9 @@ interface Pedido {
   mensajes: Mensaje[];
 }
 
+/** Qué pasó con cada IA en el último intento (sin claves): ayuda a revisar sin abrir los registros. */
+let detalle: string[] = [];
+
 async function conClaude(clave: string, p: Pedido): Promise<string | undefined> {
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -82,7 +85,9 @@ async function conClaude(clave: string, p: Pedido): Promise<string | undefined> 
     }),
   });
   if (!res.ok) {
-    console.error("NARE: Claude respondió", res.status, await res.text().catch(() => ""));
+    const txt = await res.text().catch(() => "");
+    console.error("NARE: Claude respondió", res.status, txt);
+    detalle.push(`Claude ${res.status}: ${txt.slice(0, 160)}`);
     return undefined;
   }
   const data = (await res.json()) as { content?: { type: string; text?: string }[] };
@@ -109,7 +114,9 @@ async function conCompatibleOpenAI(
     }),
   });
   if (!res.ok) {
-    console.error(`NARE: ${nombre} respondió`, res.status, await res.text().catch(() => ""));
+    const txt = await res.text().catch(() => "");
+    console.error(`NARE: ${nombre} respondió`, res.status, txt);
+    detalle.push(`${nombre} ${res.status}: ${txt.slice(0, 160)}`);
     return undefined;
   }
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
@@ -117,6 +124,7 @@ async function conCompatibleOpenAI(
 }
 
 async function responder(p: Pedido): Promise<string | undefined> {
+  detalle = [];
   const intentos: (() => Promise<string | undefined>)[] = [];
   const claude = leerEnv("ANTHROPIC_API_KEY");
   if (claude) intentos.push(() => conClaude(claude, p));
@@ -142,6 +150,9 @@ async function responder(p: Pedido): Promise<string | undefined> {
         p,
       ),
     );
+  detalle.push(
+    `claves: claude=${claude ? "si" : "no"} gemini=${gemini ? "si" : "no"}`,
+  );
   if (!intentos.length) {
     console.error("NARE: no hay ninguna clave de IA en los secretos (ANTHROPIC_API_KEY o GEMINI_API_KEY).");
     return undefined;
@@ -152,6 +163,7 @@ async function responder(p: Pedido): Promise<string | undefined> {
       if (texto) return texto;
     } catch (error) {
       console.error("NARE: error al llamar a la IA", error);
+      detalle.push(`error: ${String(error).slice(0, 160)}`);
     }
   }
   return undefined;
@@ -209,7 +221,7 @@ export const Route = createFileRoute("/api/nare")({
         return json(
           texto
             ? { reply, registro: nuevoRegistro }
-            : { reply, whatsapp: true, fallback: true, registro: nuevoRegistro },
+            : { reply, whatsapp: true, fallback: true, registro: nuevoRegistro, detalle },
         );
       },
     },

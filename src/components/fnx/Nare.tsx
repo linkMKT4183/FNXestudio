@@ -44,8 +44,8 @@ const SUGERENCIAS: Record<string, string[]> = {
   ],
   salud: [
     "¿Cómo es el trámite del REPROCANN?",
+    "Quiero que me ayuden con mi trámite",
     "Quiero renovar mi REPROCANN",
-    "¿Cómo me acompañan?",
   ],
   noticias: [
     "Quiero hacer crecer mi marca",

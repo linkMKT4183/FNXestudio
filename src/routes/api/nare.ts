@@ -87,7 +87,7 @@ async function conClaude(clave: string, p: Pedido): Promise<string | undefined> 
   if (!res.ok) {
     const txt = await res.text().catch(() => "");
     console.error("NARE: Claude respondió", res.status, txt);
-    detalle.push(`Claude ${res.status}: ${txt.slice(0, 160)}`);
+    detalle.push(`Claude ${res.status}: ${txt.slice(0, 400)}`);
     return undefined;
   }
   const data = (await res.json()) as { content?: { type: string; text?: string }[] };
@@ -116,7 +116,7 @@ async function conCompatibleOpenAI(
   if (!res.ok) {
     const txt = await res.text().catch(() => "");
     console.error(`NARE: ${nombre} respondió`, res.status, txt);
-    detalle.push(`${nombre} ${res.status}: ${txt.slice(0, 160)}`);
+    detalle.push(`${nombre} ${res.status}: ${txt.slice(0, 400)}`);
     return undefined;
   }
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
@@ -134,7 +134,7 @@ async function responder(p: Pedido): Promise<string | undefined> {
       conCompatibleOpenAI(
         "Gemini",
         "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-        "gemini-2.5-flash",
+        "gemini-flash-latest",
         gemini,
         p,
       ),

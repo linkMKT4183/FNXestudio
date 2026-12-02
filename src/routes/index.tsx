@@ -180,7 +180,8 @@ function Home() {
           <Reveal delay={120}>
             <p className="max-w-xl text-sm text-muted-foreground md:text-lg">
               Firma multidisciplinaria de desarrollo empresarial, con estudio creativo propio y una
-              red de especialistas verificados. Trabajamos en todo el país. Elegí por dónde empezar.
+              red de especialistas verificados. Trabajamos en todo el país. Elegí por dónde empezar
+              y te respondemos por WhatsApp.
             </p>
           </Reveal>
           <Reveal delay={200}>
@@ -272,9 +273,12 @@ function Home() {
               className="max-w-4xl text-5xl sm:text-7xl lg:text-6xl xl:text-7xl"
             />
             <p className="max-w-xl text-lg text-muted-foreground">
-              Una necesidad, una solución coordinada y entregables claros. Consultoría ordena y
-              ejecuta tu proyecto. Estudio construye tu marca. La red de especialistas verificados
-              suma lo que requiere matrícula.
+              Una necesidad, una solución coordinada y entregables claros. Integramos estrategia,
+              creatividad y desarrollo para acompañar a las empresas desde la primera idea hasta su
+              crecimiento. Consultoría ordena y ejecuta tu proyecto. Estudio construye tu marca:
+              identidad, video, tienda online y redes. La red de especialistas verificados suma lo
+              que requiere matrícula. Salud te acompaña en el trámite del REPROCANN. Noticias te
+              cuenta lo que pasa en tu rubro, con fuentes.
             </p>
           </Reveal>
         </div>
@@ -403,7 +407,7 @@ function Home() {
         eyebrow="Instagram"
         lead="Una cuenta por área,"
         accent="un mismo equipo."
-        tldr="@fnx.estudio muestra marca y marketing. FNX Consultoría llega pronto con desarrollo de negocios. @fnx.salud orienta a mayores de 18. FNX Noticias cuenta lo que pasa, con fuentes."
+        tldr="@fnx.estudio muestra cómo nace cada marca. FNX Consultoría llega pronto con desarrollo de negocios. FNX Noticias cuenta lo que pasa en marketing, negocios, emprendimiento y sector regulado. @fnx.salud orienta a mayores de 18."
       >
         <Reveal>
           <InstagramDuo />

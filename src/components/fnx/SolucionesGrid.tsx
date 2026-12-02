@@ -25,15 +25,17 @@ const IMAGENES: Record<Solucion["id"], Icono3DNombre> = {
 
 function SolucionCard({
   sol,
+  numero,
   completa,
   delay,
 }: {
   sol: Solucion;
+  /** Número correlativo según el orden en que se muestra (01 a 06, sin saltos). */
+  numero: string;
   completa: boolean;
   delay: number;
 }) {
   const pagina = paginaPorSolucion(sol.id);
-  const secundaria = !sol.prioridad;
   return (
     <Reveal as="li" delay={delay} className={cn(sol.id === "diagnostic" && "lg:row-span-2")}>
       <article
@@ -48,16 +50,12 @@ function SolucionCard({
             {sol.id === "diagnostic" ? "Empezá acá" : "Prioridad"}
           </Tag>
         ) : null}
-        {completa || !secundaria ? (
-          <div className="flex items-center justify-between">
-            <span className="headline text-5xl text-area">{sol.n}</span>
-            <IconBadge icon={ICONOS[sol.id]} img={IMAGENES[sol.id]} />
-          </div>
-        ) : null}
+        <div className="flex items-center justify-between">
+          <span className="headline text-5xl text-area">{numero}</span>
+          <IconBadge icon={ICONOS[sol.id]} img={IMAGENES[sol.id]} />
+        </div>
         <div>
-          {completa || !secundaria ? (
-            <p className="eyebrow text-muted-foreground">{sol.etapa}</p>
-          ) : null}
+          <p className="eyebrow text-muted-foreground">{sol.etapa}</p>
           <h3 className="text-lg font-bold text-foreground">{sol.nombre}</h3>
         </div>
         <p
@@ -87,34 +85,30 @@ function SolucionCard({
             </p>
           </>
         ) : null}
-        {completa || !secundaria ? (
-          <details className="border-t border-border pt-3">
-            <summary className="cursor-pointer text-sm font-semibold text-area">
-              Qué incluye
-            </summary>
-            <dl className="mt-3 flex flex-col gap-3 text-sm text-muted-foreground">
+        <details className="border-t border-border pt-3">
+          <summary className="cursor-pointer text-sm font-semibold text-area">Qué incluye</summary>
+          <dl className="mt-3 flex flex-col gap-3 text-sm text-muted-foreground">
+            <div>
+              <dt className="font-semibold text-foreground">Incluye</dt>
+              <dd>{sol.incluye}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-foreground">Entregables</dt>
+              <dd>{sol.entregables}</dd>
+            </div>
+            {!completa ? (
               <div>
-                <dt className="font-semibold text-foreground">Incluye</dt>
-                <dd>{sol.incluye}</dd>
+                <dt className="font-semibold text-foreground">Plazo orientativo</dt>
+                <dd>{sol.plazo}</dd>
               </div>
-              <div>
-                <dt className="font-semibold text-foreground">Entregables</dt>
-                <dd>{sol.entregables}</dd>
-              </div>
-              {!completa ? (
-                <div>
-                  <dt className="font-semibold text-foreground">Plazo orientativo</dt>
-                  <dd>{sol.plazo}</dd>
-                </div>
-              ) : null}
-              <div>
-                <dt className="font-semibold text-foreground">Alcance</dt>
-                <dd>{sol.alcance}</dd>
-              </div>
-            </dl>
-          </details>
-        ) : null}
-        {completa && sol.estudio ? (
+            ) : null}
+            <div>
+              <dt className="font-semibold text-foreground">Alcance</dt>
+              <dd>{sol.alcance}</dd>
+            </div>
+          </dl>
+        </details>
+        {sol.estudio ? (
           <Tag tone="neutral" className="self-start">
             Suma al Estudio
           </Tag>
@@ -139,17 +133,26 @@ function SolucionCard({
 }
 
 export function SolucionesGrid({ completa = false }: { completa?: boolean }) {
+  const prioridades = SOLUCIONES.filter((s) => s.prioridad);
+  const otras = SOLUCIONES.filter((s) => !s.prioridad);
+  const num = (i: number) => String(i + 1).padStart(2, "0");
   return (
     <>
       <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-2 lg:grid-rows-2">
-        {SOLUCIONES.filter((s) => s.prioridad).map((sol, i) => (
-          <SolucionCard key={sol.id} sol={sol} completa={completa} delay={i * 70} />
+        {prioridades.map((sol, i) => (
+          <SolucionCard key={sol.id} sol={sol} numero={num(i)} completa={completa} delay={i * 70} />
         ))}
       </ul>
       <h3 className="eyebrow mb-4 mt-10 text-muted-foreground">Según tu etapa</h3>
       <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {SOLUCIONES.filter((s) => !s.prioridad).map((sol, i) => (
-          <SolucionCard key={sol.id} sol={sol} completa={completa} delay={i * 70} />
+        {otras.map((sol, i) => (
+          <SolucionCard
+            key={sol.id}
+            sol={sol}
+            numero={num(prioridades.length + i)}
+            completa={completa}
+            delay={i * 70}
+          />
         ))}
       </ul>
     </>

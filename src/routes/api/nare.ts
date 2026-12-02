@@ -105,14 +105,18 @@ async function conCompatibleOpenAI(
   clave: string,
   p: Pedido,
 ): Promise<string | undefined> {
+  // Si tarda más de 20 segundos, se corta y se prueba la siguiente opción.
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20_000);
   const res = await fetch(url, {
     method: "POST",
+    signal: ctrl.signal,
     headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       model: modelo,
       messages: [{ role: "system", content: `${p.fijo}\n\n${p.variable}` }, ...p.mensajes],
     }),
-  });
+  }).finally(() => clearTimeout(timer));
   if (!res.ok) {
     const txt = await res.text().catch(() => "");
     console.error(`NARE: ${nombre} respondió`, res.status, txt);
@@ -129,16 +133,20 @@ async function responder(p: Pedido): Promise<string | undefined> {
   const claude = leerEnv("ANTHROPIC_API_KEY");
   if (claude) intentos.push(() => conClaude(claude, p));
   const gemini = leerEnv("GEMINI_API_KEY");
-  if (gemini)
-    intentos.push(() =>
-      conCompatibleOpenAI(
-        "Gemini",
-        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-        "gemini-flash-latest",
-        gemini,
-        p,
-      ),
-    );
+  if (gemini) {
+    // Dos modelos de Google: si el principal está saturado (pasa en la cuota gratis), prueba el liviano.
+    for (const modelo of ["gemini-flash-latest", "gemini-flash-lite-latest"]) {
+      intentos.push(() =>
+        conCompatibleOpenAI(
+          `Gemini (${modelo})`,
+          "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+          modelo,
+          gemini,
+          p,
+        ),
+      );
+    }
+  }
   const lovable = leerEnv("LOVABLE_API_KEY");
   if (lovable && leerEnv("NARE_USAR_LOVABLE")?.toLowerCase() === "si")
     intentos.push(() =>

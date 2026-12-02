@@ -23,10 +23,13 @@ interface Msg {
 }
 
 const SALUDO = "Hola, soy NARE, la asistente virtual de FNX. ¿En qué te ayudo?";
-const MAX_PREGUNTAS = 20;
+/** La charla dura como máximo 20 minutos; después se pasa a WhatsApp. */
+const MAX_MINUTOS = 20;
+const MAX_PREGUNTAS = 60;
 const KEY_OK = "fnx-nare-aviso";
 const KEY_CHAT = "fnx-nare-chat";
 const KEY_REGISTRO = "fnx-nare-registro";
+const KEY_INICIO = "fnx-nare-inicio";
 
 const SUGERENCIAS: Record<string, string[]> = {
   estudio: [
@@ -136,6 +139,8 @@ export function Nare() {
   const [texto, setTexto] = useState("");
   const [cargando, setCargando] = useState(false);
   const registroRef = useRef<string | undefined>(undefined);
+  const inicioRef = useRef<number | undefined>(undefined);
+  const [, setTic] = useState(0);
   const listaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const botonRef = useRef<HTMLButtonElement>(null);
@@ -145,7 +150,15 @@ export function Nare() {
     setAceptado(leer(KEY_OK, false, "local"));
     setMsgs(leer<Msg[]>(KEY_CHAT, [], "session"));
     registroRef.current = leer<string | undefined>(KEY_REGISTRO, undefined, "session");
+    inicioRef.current = leer<number | undefined>(KEY_INICIO, undefined, "session");
   }, []);
+
+  // Revisa cada 30 segundos si ya pasaron los 20 minutos de charla.
+  useEffect(() => {
+    if (!open) return;
+    const id = window.setInterval(() => setTic((t) => t + 1), 30_000);
+    return () => window.clearInterval(id);
+  }, [open]);
 
   useEffect(() => {
     if (msgs.length) guardar(KEY_CHAT, msgs.slice(-30), "session");
@@ -171,11 +184,16 @@ export function Nare() {
   }, [open, aceptado, cerrar]);
 
   const preguntas = msgs.filter((m) => m.role === "user").length;
-  const limite = preguntas >= MAX_PREGUNTAS;
+  const minutos = inicioRef.current ? (Date.now() - inicioRef.current) / 60_000 : 0;
+  const limite = preguntas >= MAX_PREGUNTAS || minutos >= MAX_MINUTOS;
 
   async function enviar(contenido: string) {
     const limpio = contenido.trim().slice(0, 800);
     if (!limpio || cargando || limite) return;
+    if (!inicioRef.current) {
+      inicioRef.current = Date.now();
+      guardar(KEY_INICIO, inicioRef.current, "session");
+    }
     const historial: Msg[] = [...msgs, { role: "user", content: limpio }];
     setMsgs(historial);
     setTexto("");
@@ -189,7 +207,8 @@ export function Nare() {
           area,
           page: pathname,
           registro: registroRef.current,
-          messages: historial.slice(-16).map(({ role, content }) => ({ role, content })),
+          minutos: Math.floor((Date.now() - (inicioRef.current ?? Date.now())) / 60_000),
+          messages: historial.slice(-40).map(({ role, content }) => ({ role, content })),
         }),
       });
       const data = (await res.json()) as {
@@ -310,14 +329,12 @@ export function Nare() {
               <h2 className="headline text-3xl text-foreground">
                 Hola, soy <span className="text-area">NARE.</span>
               </h2>
-              <p className="text-sm text-muted-foreground">
-                Soy la asistente virtual de FNX. Soy una inteligencia artificial: te oriento con lo
-                que publica la web y te paso con el equipo por WhatsApp cuando quieras avanzar.
+              <p className="text-base text-foreground">
+                Estoy acá para ayudarte. Contame qué necesitás y te digo por dónde empezar.
               </p>
               <p className="text-xs text-muted-foreground">
-                No compartas DNI, datos bancarios ni datos de salud por este chat. Guardamos las
-                preguntas, con correos y teléfonos tachados, para mejorar la atención. Tratamos lo que
-                escribas según la Ley 25.326 de Protección de Datos Personales.{" "}
+                Tus datos están protegidos por la Ley 25.326. Por tu seguridad, no compartas DNI,
+                datos bancarios ni de salud.{" "}
                 <a href="/legal" className="underline underline-offset-2 hover:text-foreground">
                   Ver política de privacidad
                 </a>
@@ -328,7 +345,7 @@ export function Nare() {
                 onClick={aceptar}
                 className="mt-2 inline-flex h-12 items-center justify-center rounded-full bg-area px-6 text-sm font-semibold text-area-foreground"
               >
-                Entendido, empezar
+                Empezar
               </button>
             </div>
           ) : (
@@ -400,8 +417,12 @@ export function Nare() {
 
                 {limite ? (
                   <div className="max-w-[88%] rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm text-foreground">
-                    Para seguir, te paso con el equipo de FNX.
-                    <BotonWhatsApp onClick={clickWa} />
+                    Se cumplieron los 20 minutos de charla. Para seguir, te paso con el equipo de FNX
+                    por WhatsApp, con lo que hablamos.
+                    <BotonWhatsApp
+                      resumen={[...msgs].reverse().find((m) => m.wa)?.wa || undefined}
+                      onClick={clickWa}
+                    />
                   </div>
                 ) : null}
               </div>

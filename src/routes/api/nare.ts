@@ -12,7 +12,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { instruccionesNare, type AreaNare } from "@/lib/nare-prompt";
 import { conocimientoPrivado, marcarWhatsApp, registrarConversacion } from "@/lib/nare-notion";
 
-const MAX_MENSAJES = 16;
+const MAX_MENSAJES = 40;
 const MAX_LARGO = 800;
 const AREAS: AreaNare[] = ["estudio", "consultoria", "salud", "noticias"];
 const MODELO_CLAUDE = "claude-haiku-5-5";
@@ -189,6 +189,7 @@ export const Route = createFileRoute("/api/nare")({
           page?: unknown;
           registro?: unknown;
           evento?: unknown;
+          minutos?: unknown;
         };
         try {
           body = (await request.json()) as typeof body;
@@ -214,7 +215,11 @@ export const Route = createFileRoute("/api/nare")({
             : "/";
 
         const privado = await conocimientoPrivado();
-        const { fijo, variable } = instruccionesNare(area, pagina, privado);
+        const minutos =
+          typeof body.minutos === "number" && body.minutos >= 0
+            ? Math.min(Math.floor(body.minutos), 60)
+            : 0;
+        const { fijo, variable } = instruccionesNare(area, pagina, privado, minutos);
         const texto = await responder({ fijo, variable, mensajes });
 
         const reply = texto ?? RESPALDO_TEXTO;

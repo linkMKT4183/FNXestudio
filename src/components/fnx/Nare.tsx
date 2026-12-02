@@ -58,7 +58,11 @@ function separarWhatsApp(texto: string): { content: string; wa?: string | undefi
   if (!m) return { content: texto.trim() };
   return {
     content: texto.replace(MARCA_WA, "").trim(),
-    wa: (m[1] ?? "").trim().slice(0, 240),
+    // Si la IA repite el saludo, se saca para no duplicarlo en el mensaje de WhatsApp.
+    wa: (m[1] ?? "")
+      .replace(/^hola\s*fnx[,.]?\s*(vengo del chat con nare de la web[:.]?)?\s*/i, "")
+      .trim()
+      .slice(0, 240),
   };
 }
 

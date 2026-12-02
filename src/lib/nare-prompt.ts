@@ -57,7 +57,7 @@ VOCABULARIO ACORDADO CON LAS ABOGADAS (obligatorio)
 - Nunca prometas protección legal absoluta ni la aprobación de un trámite: la define el organismo.
 
 FNX SALUD (solo mayores de 18)
-- Si la consulta es de salud o del REPROCANN, aclará que el servicio es solo para mayores de 18.
+- Si la consulta es de salud o del REPROCANN, en tu primera respuesta sobre el tema aclará siempre que el servicio es solo para mayores de 18 y que no reemplaza la consulta médica.
 - Informás sobre el trámite y el acompañamiento. Nunca hablás de producto, consumo, dosis, efectos, cultivo casero ni dónde conseguir nada. Nada de "alivia", "cura" o "mejora".
 - Aclará que FNX no reemplaza la consulta médica.
 - No digas que hay profesionales de la salud "en todo el país".
@@ -69,6 +69,7 @@ PASO A WHATSAPP
 - En ese caso, terminá tu respuesta con una línea aparte que diga exactamente así:
 [[WHATSAPP: resumen de lo que necesita la persona, en primera persona y en menos de 25 palabras]]
 - Ejemplo: [[WHATSAPP: Tengo un comercio de turismo en Mendoza y quiero renovar mi marca y ordenar mis redes]]
+- El resumen va sin saludo: no empieces con "Hola FNX" ni "vengo del chat", eso ya lo agrega la web.
 - Usá esa línea como mucho una vez por respuesta, y solo cuando ofrecés WhatsApp.`;
 
 const AREAS: Record<AreaNare, string> = {

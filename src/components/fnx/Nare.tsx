@@ -141,6 +141,18 @@ export function Nare() {
   const registroRef = useRef<string | undefined>(undefined);
   const inicioRef = useRef<number | undefined>(undefined);
   const [, setTic] = useState(0);
+  // En Salud, NARE espera a que la persona confirme que es mayor de 18 en el aviso de edad.
+  const [avisoEdad, setAvisoEdad] = useState(false);
+  useEffect(() => {
+    if (area !== "salud") {
+      setAvisoEdad(false);
+      return;
+    }
+    const revisar = () => setAvisoEdad(Boolean(document.getElementById("aviso-edad-titulo")));
+    revisar();
+    const id = window.setInterval(revisar, 700);
+    return () => window.clearInterval(id);
+  }, [area, pathname]);
   const listaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const botonRef = useRef<HTMLButtonElement>(null);
@@ -275,6 +287,8 @@ export function Nare() {
       }).catch(() => undefined);
     }
   };
+
+  if (avisoEdad) return null;
 
   return (
     <>

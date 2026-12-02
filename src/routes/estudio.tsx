@@ -51,7 +51,10 @@ const CHAT_ESTUDIO = [
 export const Route = createFileRoute("/estudio")({
   head: () => ({
     meta: [
-      { title: "Estudio de branding y diseño de marca en Mendoza y San Juan | FNX Estudio" },
+      {
+        title:
+          "Estudio de branding, diseño de marca y marketing en Mendoza y San Juan | FNX Estudio",
+      },
       {
         name: "description",
         content:
@@ -150,8 +153,8 @@ function Estudio() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
           <Reveal className="flex flex-col gap-8">
             <h1 id="estudio-titulo" className="eyebrow text-area">
-              FNX Estudio · Estudio de branding y diseño de marca · Sedes en San Juan y Mendoza ·
-              Todo el país
+              FNX Estudio · El estudio creativo propio de FNX · Estudio de branding y diseño de
+              marca · Sedes en San Juan y Mendoza · Todo el país
             </h1>
             <Headline
               as="p"
